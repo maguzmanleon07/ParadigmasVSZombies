@@ -1,0 +1,77 @@
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\obj\Debug\EngineGDI.csproj.AssemblyReference.cache
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\obj\Debug\EngineGDI.Properties.Resources.resources
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\obj\Debug\EngineGDI.csproj.GenerateResource.cache
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\bin\Debug\EngineGDI.exe.config
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\bin\Debug\EngineGDI.exe
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\bin\Debug\EngineGDI.pdb
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\obj\Debug\EngineGDI.exe
+C:\Users\juani\source\repos\EngineGDI\EngineGDI\obj\Debug\EngineGDI.pdb
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\bin\Debug\EngineGDI.exe.config
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\bin\Debug\EngineGDI.exe
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\bin\Debug\EngineGDI.pdb
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\obj\Debug\EngineGDI.csproj.AssemblyReference.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\obj\Debug\EngineGDI.Properties.Resources.resources
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\obj\Debug\EngineGDI.csproj.GenerateResource.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\obj\Debug\EngineGDI.exe
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\obj\Debug\EngineGDI.pdb
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\bin\Debug\sound.wav
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base\EngineGDI\bin\Debug\test.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\bin\Debug\sound.wav
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\bin\Debug\test.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\bin\Debug\EngineGDI.exe.config
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\bin\Debug\EngineGDI.exe
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\bin\Debug\EngineGDI.pdb
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\obj\Debug\EngineGDI.csproj.AssemblyReference.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\obj\Debug\EngineGDI.Properties.Resources.resources
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\obj\Debug\EngineGDI.csproj.GenerateResource.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\obj\Debug\EngineGDI.exe
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2\EngineGDI\obj\Debug\EngineGDI.pdb
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\sound.wav
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\test.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe.config
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.pdb
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.AssemblyReference.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.Properties.Resources.resources
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.GenerateResource.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle\0.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle\1.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle\2.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle\3.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito1.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito10.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito2.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito3.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito4.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito5.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito6.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito7.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito8.png
+C:\Juan\UADE\IOO\Ejemplos\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Textures\Animations\Idle_e\meteorito9.png
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\test.png
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe.config
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.pdb
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.AssemblyReference.cache
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.Properties.Resources.resources
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.GenerateResource.cache
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe
+D:\UADE\IOO\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\test.png
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe.config
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.pdb
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.AssemblyReference.cache
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe.config
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.Properties.Resources.resources
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.GenerateResource.cache
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe
+C:\Users\alu865\Downloads\EngineGDI - Base.v2.2_empty\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
