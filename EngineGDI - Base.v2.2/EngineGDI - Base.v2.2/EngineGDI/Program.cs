@@ -7,6 +7,13 @@ namespace EngineGDI
 {
     static class Program
     {
+        #region DeltaTime
+        public static float deltaTime;
+        public static DateTime startTime;
+        public static float lastFrameTime;
+        #endregion
+
+
         // mostrar debug
         public static bool showDebug = true;
         public static string currentMsg = "";
@@ -19,7 +26,13 @@ namespace EngineGDI
         [STAThread]
         static void Main()
         {
-            Engine.Initialize("IERVA ENGINE", SCREEN_WIDTH, SCREEN_HEIGHT, false);
+            Engine.Initialize("PvZ", SCREEN_WIDTH, SCREEN_HEIGHT, false);
+
+            float x = 0;
+            float y = 0;
+            float speed = 1;
+
+            startTime = DateTime.Now;
 
             while (Engine.IsWindowOpen)
             {
@@ -27,7 +40,32 @@ namespace EngineGDI
                 Engine.UpdateWindow();
                 #endregion
 
-                Engine.Draw("test.png", 100, 50, 1, 1, 0, 0, 0);
+                var currentTime = (float)(DateTime.Now - startTime).TotalSeconds;
+                deltaTime = currentTime;
+                lastFrameTime = currentTime;
+
+                currentMsg = deltaTime.ToString();
+
+                if (Engine.IsKeyDown(Keys.D))
+                {
+                    x += speed*deltaTime;
+                }
+                if (Engine.IsKeyDown(Keys.A))
+                {
+                    x -= speed * deltaTime;
+                }
+                if (Engine.IsKeyDown(Keys.W))
+                {
+                    y += speed * deltaTime;
+                }
+                if (Engine.IsKeyDown(Keys.S))
+                {
+                    y -= speed * deltaTime;
+                }
+
+                Engine.Draw("Texturas/test.png", x, y, 1, 1, 0, 0, 0);
+
+
 
                 #region Engine Window Control
                 Engine.Clear(Color.Black);
