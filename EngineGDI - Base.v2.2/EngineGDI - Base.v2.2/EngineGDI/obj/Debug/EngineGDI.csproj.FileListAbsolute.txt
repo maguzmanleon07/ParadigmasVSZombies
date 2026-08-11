@@ -99,3 +99,4 @@ C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\Engine
 C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
 C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe
 C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
+C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\DONOTDELETE.png

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -13,13 +14,16 @@ namespace EngineGDI
         public static float lastFrameTime;
         #endregion
 
-
         // mostrar debug
         public static bool showDebug = true;
         public static string currentMsg = "";
 
         static int SCREEN_WIDTH = 1024;
         static int SCREEN_HEIGHT = 780;
+
+        public static Character pacman;
+        public static List<Character> lCharacters = new List<Character>();
+
         /// <summary>
         /// Punto de entrada principal para la aplicación.
         /// </summary>
@@ -28,11 +32,14 @@ namespace EngineGDI
         {
             Engine.Initialize("PvZ", SCREEN_WIDTH, SCREEN_HEIGHT, false);
 
-            float x = 0;
-            float y = 0;
-            float speed = 1;
-
             startTime = DateTime.Now;
+
+            pacman = new Character("Texturas/test.png", SCREEN_WIDTH/2, SCREEN_HEIGHT/2,1,1,1);
+
+            for (int i=0; i<5; i++)
+            {
+                lCharacters.Add(new Character("Texturas/DONOTDELETE.png", i*10, i*5, i, i, 50));
+            }
 
             while (Engine.IsWindowOpen)
             {
@@ -46,26 +53,26 @@ namespace EngineGDI
 
                 currentMsg = deltaTime.ToString();
 
-                if (Engine.IsKeyDown(Keys.D))
-                {
-                    x += speed*deltaTime;
-                }
                 if (Engine.IsKeyDown(Keys.A))
                 {
-                    x -= speed * deltaTime;
+                    pacman.posx -= pacman.speed * deltaTime;
+                }
+                if (Engine.IsKeyDown(Keys.D))
+                {
+                    pacman.posx += pacman.speed * deltaTime;
                 }
                 if (Engine.IsKeyDown(Keys.W))
                 {
-                    y += speed * deltaTime;
+                    pacman.posy -= pacman.speed * deltaTime;
                 }
                 if (Engine.IsKeyDown(Keys.S))
                 {
-                    y -= speed * deltaTime;
+                    pacman.posy += pacman.speed * deltaTime;
                 }
 
-                Engine.Draw("Texturas/test.png", x, y, 1, 1, 0, 0, 0);
 
 
+                Render();
 
                 #region Engine Window Control
                 Engine.Clear(Color.Black);
@@ -80,5 +87,17 @@ namespace EngineGDI
                 #endregion
             }
         }
+        static void Update()
+        {
+
+        }
+
+        static void Render()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                Engine.Draw(lCharacters[i].texture, lCharacters[i].posx, lCharacters[i].posy, lCharacters[i].scx, lCharacters[i].scy, 0, 0, 0);
+            }
+               }
     }
 }
