@@ -36,9 +36,9 @@ namespace EngineGDI
 
             pacman = new Character("Texturas/test.png", SCREEN_WIDTH/2, SCREEN_HEIGHT/2,1,1,1);
 
-            for (int i=0; i<5; i++)
+            for (int i=0; i<3; i++)
             {
-                lCharacters.Add(new Character("Texturas/DONOTDELETE.png", i*10, i*5, i, i, 50));
+                lCharacters.Add(new Character("Texturas/DONOTDELETE.png", i* 25, i*200, 1, 1, i+0.5f));
             }
 
             while (Engine.IsWindowOpen)
@@ -55,22 +55,25 @@ namespace EngineGDI
 
                 if (Engine.IsKeyDown(Keys.A))
                 {
-                    pacman.posx -= pacman.speed * deltaTime;
+                    pacman.Posx -= pacman.Speed * deltaTime;
                 }
                 if (Engine.IsKeyDown(Keys.D))
                 {
-                    pacman.posx += pacman.speed * deltaTime;
+                    pacman.Posx += pacman.Speed * deltaTime;
                 }
                 if (Engine.IsKeyDown(Keys.W))
                 {
-                    pacman.posy -= pacman.speed * deltaTime;
+                    pacman.Posy -= pacman.Speed * deltaTime;
                 }
                 if (Engine.IsKeyDown(Keys.S))
                 {
-                    pacman.posy += pacman.speed * deltaTime;
+                    pacman.Posy += pacman.Speed * deltaTime;
                 }
 
-
+                for (int i = 0; i < 3; i++)
+                {
+                    lCharacters[i].Posx += lCharacters[i].Speed * deltaTime;
+                }
 
                 Render();
 
@@ -87,17 +90,14 @@ namespace EngineGDI
                 #endregion
             }
         }
-        static void Update()
-        {
-
-        }
-
         static void Render()
         {
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < lCharacters.Count; i++)
             {
-                Engine.Draw(lCharacters[i].texture, lCharacters[i].posx, lCharacters[i].posy, lCharacters[i].scx, lCharacters[i].scy, 0, 0, 0);
+                Engine.Draw(lCharacters[i].Texture, lCharacters[i].Posx, lCharacters[i].Posy, lCharacters[i].Scx, lCharacters[i].Scy, 0, 0, 0);
             }
-               }
+
+            Engine.Draw(pacman.Texture, pacman.Posx, pacman.Posy, pacman.Scx, pacman.Scy, 0, 0, 0);
+        }
     }
 }

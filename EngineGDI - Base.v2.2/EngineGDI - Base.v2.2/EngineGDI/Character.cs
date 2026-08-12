@@ -2,14 +2,80 @@
 
 public class Character
 {
-    public string name;
-    public float posx;
-    public float posy;
-    public float scx;
-    public float scy;
-    public string texture;
-    public float hp;
-    public float speed;
+    private string name;
+    private float posx;
+    public float Posx
+    {
+        get
+        {
+            return posx;
+        }
+        set
+        {
+            posx = value;
+        }
+    }
+    private float posy;
+    public float Posy
+    {
+        get
+        {
+            return posy;
+        }
+        set
+        {
+            posy = value;
+        }
+    }
+    private float scx;
+    public float Scx
+    {
+        get
+        {
+            return scx;
+        }
+        set
+        {
+            scx = value;
+        }
+    }
+    private float scy;
+    public float Scy
+    {
+        get
+        {
+            return scy;
+        }
+        set
+        {
+            scy = value;
+        }
+    }
+    private string texture;
+    public string Texture
+    {
+        get
+        {
+            return texture;
+        }
+        set
+        {
+            texture = value;
+        }
+    }
+    private float hp;
+    private float speed;
+    public float Speed
+    {
+        get
+        {
+            return speed;
+        }
+        set
+        {
+            speed = value;
+        }
+    }
     public Character()
     {
         posx = 0;
@@ -21,7 +87,7 @@ public class Character
         hp = 100;
         texture = "Texturas/DONOTDELETE.png";
     }
-    public Character(string texture, float posx,float posy,float scx, float scy,float speed)
+    public Character(string texture, float posx, float posy, float scx, float scy, float speed)
     {
         this.posx = posx;
         this.posy = posy;
@@ -31,20 +97,5 @@ public class Character
 
         hp = 100;
         this.texture = texture;
-    }
-
-    public void GetDamage(float damage)
-    {
-        hp -= damage;
-
-        if (hp < 0)
-        {
-            ToDied();
-        }
-    }
-
-    void ToDied()
-    {
-        hp = 100;
     }
 }
