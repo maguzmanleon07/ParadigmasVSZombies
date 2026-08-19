@@ -22,7 +22,8 @@ namespace EngineGDI
         static int SCREEN_HEIGHT = 780;
 
         public static Character pacman;
-        public static List<Character> lCharacters = new List<Character>();
+        public static Enemy ghost;
+        public static GhostManager ghostManager = new GhostManager();
 
         /// <summary>
         /// Punto de entrada principal para la aplicación.
@@ -34,12 +35,23 @@ namespace EngineGDI
 
             startTime = DateTime.Now;
 
-            pacman = new Character("Texturas/test.png", SCREEN_WIDTH/2, SCREEN_HEIGHT/2,1,1,1);
-
+            pacman = new Character("Texturas/test.png", 100, 100,1,1,1);
+            /*
             for (int i=0; i<3; i++)
             {
                 lCharacters.Add(new Character("Texturas/DONOTDELETE.png", i* 25, i*200, 1, 1, i+0.5f));
             }
+
+            
+            string path = Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    "DataFiles",
+                    "test_json.json"
+                
+                );
+            */
+            ghost = new Enemy();
+                ghostManager.AddEnemy(ghost); 
 
             while (Engine.IsWindowOpen)
             {
@@ -51,29 +63,16 @@ namespace EngineGDI
                 deltaTime = currentTime;
                 lastFrameTime = currentTime;
 
-                currentMsg = deltaTime.ToString();
+                currentMsg = pacman.Speed.ToString();
 
-                if (Engine.IsKeyDown(Keys.A))
-                {
-                    pacman.Posx -= pacman.Speed * deltaTime;
-                }
-                if (Engine.IsKeyDown(Keys.D))
-                {
-                    pacman.Posx += pacman.Speed * deltaTime;
-                }
-                if (Engine.IsKeyDown(Keys.W))
-                {
-                    pacman.Posy -= pacman.Speed * deltaTime;
-                }
-                if (Engine.IsKeyDown(Keys.S))
-                {
-                    pacman.Posy += pacman.Speed * deltaTime;
-                }
+                pacman.Update();
 
+                /*
                 for (int i = 0; i < 3; i++)
                 {
                     lCharacters[i].Posx += lCharacters[i].Speed * deltaTime;
                 }
+                */
 
                 Render();
 
@@ -90,14 +89,21 @@ namespace EngineGDI
                 #endregion
             }
         }
+
+        static void Update()
+        {
+            ghost.Update();
+        }
+
         static void Render()
         {
-            for (int i = 0; i < lCharacters.Count; i++)
-            {
-                Engine.Draw(lCharacters[i].Texture, lCharacters[i].Posx, lCharacters[i].Posy, lCharacters[i].Scx, lCharacters[i].Scy, 0, 0, 0);
-            }
+            //for (int i = 0; i < lCharacters.Count; i++)
+            //{
+            //    Engine.Draw(lCharacters[i].Texture, lCharacters[i].Posx, lCharacters[i].Posy, lCharacters[i].Scx, lCharacters[i].Scy, 0, 0, 0);
+            //}
 
-            Engine.Draw(pacman.Texture, pacman.Posx, pacman.Posy, pacman.Scx, pacman.Scy, 0, 0, 0);
+            pacman.Render();
+            ghost.Render();
         }
     }
 }

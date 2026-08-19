@@ -100,3 +100,16 @@ C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\Engine
 C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe
 C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
 C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\DONOTDELETE.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.AssemblyReference.cache
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe.config
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.Properties.Resources.resources
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.GenerateResource.cache
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.csproj.CoreCompileInputs.cache
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\DONOTDELETE.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\lawn.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\test.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe.config
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.pdb

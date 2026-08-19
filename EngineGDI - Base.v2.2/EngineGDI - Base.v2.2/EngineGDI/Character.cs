@@ -1,56 +1,13 @@
-﻿using System;
+﻿using EngineGDI;
+using System;
+using System.Windows.Forms;
 
 public class Character
 {
     private string name;
-    private float posx;
-    public float Posx
-    {
-        get
-        {
-            return posx;
-        }
-        set
-        {
-            posx = value;
-        }
-    }
-    private float posy;
-    public float Posy
-    {
-        get
-        {
-            return posy;
-        }
-        set
-        {
-            posy = value;
-        }
-    }
-    private float scx;
-    public float Scx
-    {
-        get
-        {
-            return scx;
-        }
-        set
-        {
-            scx = value;
-        }
-    }
-    private float scy;
-    public float Scy
-    {
-        get
-        {
-            return scy;
-        }
-        set
-        {
-            scy = value;
-        }
-    }
+
+    public Transform Transform { get; set; }
+
     private string texture;
     public string Texture
     {
@@ -78,10 +35,11 @@ public class Character
     }
     public Character()
     {
-        posx = 0;
-        posy = 0;
-        scx = 1;
-        scy = 1;
+        Transform = new Transform();
+        Transform.Position.x = 0;
+        Transform.Position.y = 0;
+        Transform.Scale.x = 1;
+        Transform.Scale.y = 1;
         speed = 0.5f;
 
         hp = 100;
@@ -89,13 +47,37 @@ public class Character
     }
     public Character(string texture, float posx, float posy, float scx, float scy, float speed)
     {
-        this.posx = posx;
-        this.posy = posy;
-        this.scx = scx;
-        this.scy = scy;
+        Transform = new Transform();
+        this.Transform.Position.x = posx;
+        this.Transform.Position.y = posy;
+        this.Transform.Scale.x = scx;
+        this.Transform.Scale.y = scy;
         this.speed = speed;
 
         hp = 100;
         this.texture = texture;
+    }
+    public void Update()
+    {
+        if (Engine.IsKeyDown(Keys.A))
+        {
+            Transform.Position.x -= Speed * Program.deltaTime;
+        }
+        if (Engine.IsKeyDown(Keys.D))
+        {
+            Transform.Position.x += Speed * Program.deltaTime;
+        }
+        if (Engine.IsKeyDown(Keys.W))
+        {
+            Transform.Position.y -= Speed * Program.deltaTime;
+        }
+        if (Engine.IsKeyDown(Keys.S))
+        {
+            Transform.Position.y += Speed * Program.deltaTime;
+        }
+    }
+    public void Render()
+    {
+        Engine.Draw(Texture, Transform.Position.x, Transform.Position.y, Transform.Scale.x, Transform.Scale.y, 0, 0, 0);
     }
 }
