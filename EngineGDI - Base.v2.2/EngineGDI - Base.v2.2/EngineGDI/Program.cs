@@ -21,9 +21,9 @@ namespace EngineGDI
         static int SCREEN_WIDTH = 1024;
         static int SCREEN_HEIGHT = 780;
 
-        public static Character pacman;
-        public static Enemy ghost;
-        public static GhostManager ghostManager = new GhostManager();
+        public static Character cursor;
+        public static Enemy zombie;
+        public static zombieManager zombieManager = new zombieManager();
 
         /// <summary>
         /// Punto de entrada principal para la aplicación.
@@ -35,7 +35,7 @@ namespace EngineGDI
 
             startTime = DateTime.Now;
 
-            pacman = new Character("Texturas/test.png", 100, 100,1,1,1);
+            cursor = new Character("Texturas/test.png", 100, 100,1,1,1);
             /*
             for (int i=0; i<3; i++)
             {
@@ -50,8 +50,8 @@ namespace EngineGDI
                 
                 );
             */
-            ghost = new Enemy();
-                ghostManager.AddEnemy(ghost); 
+            zombie = new Enemy();
+                zombieManager.AddEnemy(zombie); 
 
             while (Engine.IsWindowOpen)
             {
@@ -63,9 +63,9 @@ namespace EngineGDI
                 deltaTime = currentTime;
                 lastFrameTime = currentTime;
 
-                currentMsg = pacman.Speed.ToString();
+                currentMsg = cursor.Speed.ToString();
 
-                pacman.Update();
+                cursor.Update();
 
                 /*
                 for (int i = 0; i < 3; i++)
@@ -92,7 +92,7 @@ namespace EngineGDI
 
         static void Update()
         {
-            ghost.Update();
+            zombie.Update();
         }
 
         static void Render()
@@ -102,8 +102,8 @@ namespace EngineGDI
             //    Engine.Draw(lCharacters[i].Texture, lCharacters[i].Posx, lCharacters[i].Posy, lCharacters[i].Scx, lCharacters[i].Scy, 0, 0, 0);
             //}
 
-            pacman.Render();
-            ghost.Render();
+            cursor.Render();
+            zombie.Render();
         }
     }
 }

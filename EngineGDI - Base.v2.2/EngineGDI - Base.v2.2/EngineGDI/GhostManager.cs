@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace EngineGDI
 {
-    public class GhostManager
+    public class zombieManager
     {
         public List<Enemy> EnemyList = new List<Enemy>();
-        public GhostManager()
+        public zombieManager()
         {
 
         }
