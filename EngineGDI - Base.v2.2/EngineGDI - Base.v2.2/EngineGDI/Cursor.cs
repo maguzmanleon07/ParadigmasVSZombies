@@ -8,6 +8,10 @@ public class Cursor
 
     public Transform Transform { get; set; }
 
+    // Tamaño base de Texturas/test.png
+    public float Width { get; set; } = 291;
+    public float Height { get; set; } = 173;
+
     private string texture;
     public string Texture
     {
@@ -59,6 +63,8 @@ public class Cursor
     }
     public void Update()
     {
+        float previousX = Transform.Position.x;
+        float previousY = Transform.Position.y;
         if (Engine.IsKeyDown(Keys.A))
         {
             Transform.Position.x -= Speed * Program.deltaTime;
@@ -74,6 +80,15 @@ public class Cursor
         if (Engine.IsKeyDown(Keys.S))
         {
             Transform.Position.y += Speed * Program.deltaTime;
+        }
+
+        // Si el Cursor (character) toca cualquier Zombie (enemy),
+        // se cancela el movimiento de este frame.
+        if (Program.zombieManager.IsCollidingWithAny(Program.cursor))
+        {
+            Transform.Position.x = previousX;
+            Transform.Position.y = previousY;
+            Program.currentMsg = "COLISION: Cursor vs Zombie";
         }
     }
     public void Render()

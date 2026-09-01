@@ -1,109 +1,81 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Drawing;
-using System.Windows.Forms;
-
 
 namespace EngineGDI
 {
     static class Program
     {
-        #region DeltaTime
         public static float deltaTime;
         public static DateTime startTime;
         public static float lastFrameTime;
-        #endregion
 
-        // mostrar debug
         public static bool showDebug = true;
-        public static string currentMsg = "";
+        public static string currentMsg = "Sin colisiones";
 
         static int SCREEN_WIDTH = 1024;
         static int SCREEN_HEIGHT = 780;
 
         public static Cursor cursor;
-        public static Zombie zombie;
         public static ZombieManager zombieManager = new ZombieManager();
 
-        /// <summary>
-        /// Punto de entrada principal para la aplicación.
-        /// </summary>
         [STAThread]
         static void Main()
         {
             Engine.Initialize("PvZ", SCREEN_WIDTH, SCREEN_HEIGHT, false);
 
             startTime = DateTime.Now;
+            lastFrameTime = 0;
 
-            cursor = new Cursor("Texturas/test.png", 100, 100,1,1,1);
-            /*
-            for (int i=0; i<3; i++)
-            {
-                lCharacters.Add(new Character("Texturas/DONOTDELETE.png", i* 25, i*200, 1, 1, i+0.5f));
-            }
+            // Character = Cursor
+            cursor = new Cursor("Texturas/test.png", 100, 100, 0.35f, 0.35f, 300);
 
-            
-            string path = Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "DataFiles",
-                    "test_json.json"
-                
-                );
-            */
-            zombie = new Zombie();
-                zombieManager.AddEnemy(zombie); 
+            // Enemy = Zombies
+            Zombie zombie1 = new Zombie();
+            zombie1.Transform.Position.x = 450;
+            zombie1.Transform.Position.y = 150;
+            zombie1.Transform.Scale.x = 0.35f;
+            zombie1.Transform.Scale.y = 0.35f;
+            zombieManager.AddEnemy(zombie1);
+
+            Zombie zombie2 = new Zombie();
+            zombie2.Transform.Position.x = 700;
+            zombie2.Transform.Position.y = 400;
+            zombie2.Transform.Scale.x = 0.35f;
+            zombie2.Transform.Scale.y = 0.35f;
+            zombieManager.AddEnemy(zombie2);
 
             while (Engine.IsWindowOpen)
             {
-                #region Engine Window Control
                 Engine.UpdateWindow();
-                #endregion
 
-                var currentTime = (float)(DateTime.Now - startTime).TotalSeconds;
-                deltaTime = currentTime;
+                float currentTime = (float)(DateTime.Now - startTime).TotalSeconds;
+                deltaTime = currentTime - lastFrameTime;
                 lastFrameTime = currentTime;
 
-                currentMsg = cursor.Speed.ToString();
-
-                cursor.Update();
-
-                /*
-                for (int i = 0; i < 3; i++)
-                {
-                    lCharacters[i].Posx += lCharacters[i].Speed * deltaTime;
-                }
-                */
-
+                Update();
                 Render();
 
-                #region Engine Window Control
                 Engine.Clear(Color.Black);
-                // mensajes de debug
                 if (showDebug)
                 {
                     Engine.ClearDebug();
                     Engine.DebugLog(currentMsg);
-
                 }
                 Engine.Window.Invalidate();
-                #endregion
             }
         }
 
         static void Update()
         {
-            zombie.Update();
+            currentMsg = "Sin colisiones";
+            cursor.Update();
+            zombieManager.UpdateAll();
         }
 
         static void Render()
         {
-            //for (int i = 0; i < lCharacters.Count; i++)
-            //{
-            //    Engine.Draw(lCharacters[i].Texture, lCharacters[i].Posx, lCharacters[i].Posy, lCharacters[i].Scx, lCharacters[i].Scy, 0, 0, 0);
-            //}
-
             cursor.Render();
-            zombie.Render();
+            zombieManager.RenderAll();
         }
     }
 }

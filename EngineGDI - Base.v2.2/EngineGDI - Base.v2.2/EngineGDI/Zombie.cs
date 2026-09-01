@@ -6,6 +6,10 @@ public class Zombie
 {
     private string name;
     public Transform Transform { get; set; }
+
+    // Tamaño base de Texturas/DONOTDELETE.png
+    public float Width { get; set; } = 296;
+    public float Height { get; set; } = 291;
     private string texture;
     public string Texture
     {
