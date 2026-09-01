@@ -8,13 +8,13 @@ namespace EngineGDI
 {
     public class ZombieManager
     {
-        public List<Enemy> EnemyList = new List<Enemy>();
+        public List<Zombie> EnemyList = new List<Zombie>();
         public ZombieManager()
         {
 
         }
 
-        public void AddEnemy(Enemy enemy)
+        public void AddEnemy(Zombie enemy)
         {
 
         }

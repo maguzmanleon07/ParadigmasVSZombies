@@ -21,9 +21,9 @@ namespace EngineGDI
         static int SCREEN_WIDTH = 1024;
         static int SCREEN_HEIGHT = 780;
 
-        public static Character cursor;
-        public static Enemy zombie;
-        public static zombieManager zombieManager = new zombieManager();
+        public static Cursor cursor;
+        public static Zombie zombie;
+        public static ZombieManager zombieManager = new ZombieManager();
 
         /// <summary>
         /// Punto de entrada principal para la aplicación.
@@ -35,7 +35,7 @@ namespace EngineGDI
 
             startTime = DateTime.Now;
 
-            cursor = new Character("Texturas/test.png", 100, 100,1,1,1);
+            cursor = new Cursor("Texturas/test.png", 100, 100,1,1,1);
             /*
             for (int i=0; i<3; i++)
             {
@@ -50,7 +50,7 @@ namespace EngineGDI
                 
                 );
             */
-            zombie = new Enemy();
+            zombie = new Zombie();
                 zombieManager.AddEnemy(zombie); 
 
             while (Engine.IsWindowOpen)

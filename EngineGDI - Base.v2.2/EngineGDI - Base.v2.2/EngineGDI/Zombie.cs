@@ -2,7 +2,7 @@
 using System;
 using System.Deployment.Application;
 
-public class Enemy
+public class Zombie
 {
     private string name;
     public Transform Transform { get; set; }
@@ -31,7 +31,7 @@ public class Enemy
             speed = value;
         }
     }
-    public Enemy()
+    public Zombie()
     {
         Transform = new Transform();
         Transform.Position.x = 0;
