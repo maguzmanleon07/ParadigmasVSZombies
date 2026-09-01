@@ -2,7 +2,7 @@
 using System;
 using System.Windows.Forms;
 
-public class Character
+public class Cursor
 {
     private string name;
 
@@ -33,7 +33,7 @@ public class Character
             speed = value;
         }
     }
-    public Character()
+    public Cursor()
     {
         Transform = new Transform();
         Transform.Position.x = 0;
@@ -45,7 +45,7 @@ public class Character
         hp = 100;
         texture = "Texturas/DONOTDELETE.png";
     }
-    public Character(string texture, float posx, float posy, float scx, float scy, float speed)
+    public Cursor(string texture, float posx, float posy, float scx, float scy, float speed)
     {
         Transform = new Transform();
         this.Transform.Position.x = posx;
