@@ -65,19 +65,19 @@ public class Cursor
     {
         float previousX = Transform.Position.x;
         float previousY = Transform.Position.y;
-        if (Engine.IsKeyDown(Keys.A))
+        if (Engine.IsKeyDown(Keys.A)||Engine.IsKeyDown(Keys.Left))
         {
             Transform.Position.x -= Speed * Program.deltaTime;
         }
-        if (Engine.IsKeyDown(Keys.D))
+        if (Engine.IsKeyDown(Keys.D)|| Engine.IsKeyDown(Keys.Right))
         {
             Transform.Position.x += Speed * Program.deltaTime;
         }
-        if (Engine.IsKeyDown(Keys.W))
+        if (Engine.IsKeyDown(Keys.W)|| Engine.IsKeyDown(Keys.Up))
         {
             Transform.Position.y -= Speed * Program.deltaTime;
         }
-        if (Engine.IsKeyDown(Keys.S))
+        if (Engine.IsKeyDown(Keys.S)|| Engine.IsKeyDown(Keys.Down))
         {
             Transform.Position.y += Speed * Program.deltaTime;
         }

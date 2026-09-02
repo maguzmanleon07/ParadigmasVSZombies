@@ -47,6 +47,22 @@ public class Zombie
         hp = 100;
         texture = "Texturas/DONOTDELETE.png";
     }
+    public Zombie(Vector2 transformPosition)
+    {
+        Transform = new Transform(transformPosition.x,transformPosition.y);
+        Transform.Scale = new Vector2(0.35f, 0.35f);
+        speed = 0.5f;
+        hp = 100;
+        texture = "Texturas/DONOTDELETE.png";
+    }
+    public Zombie(float posX,float posY)
+    {
+        Transform = new Transform(posX,posY);
+        Transform.Scale = new Vector2(0.35f, 0.35f);
+        speed = 0.5f;
+        hp = 100;
+        texture = "Texturas/DONOTDELETE.png";
+    }
 
     public void Update()
     {

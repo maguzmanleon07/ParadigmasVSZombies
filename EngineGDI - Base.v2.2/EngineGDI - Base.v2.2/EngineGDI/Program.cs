@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Windows.Forms;
 
 namespace EngineGDI
 {
@@ -16,6 +17,7 @@ namespace EngineGDI
         static int SCREEN_HEIGHT = 780;
 
         public static Cursor cursor;
+        public static Tablero tablero;
         public static ZombieManager zombieManager = new ZombieManager();
 
         [STAThread]
@@ -29,20 +31,13 @@ namespace EngineGDI
             // Character = Cursor
             cursor = new Cursor("Texturas/test.png", 100, 100, 0.35f, 0.35f, 300);
 
+            //El fondo de la pantalla
+            tablero = new Tablero();
+;
             // Enemy = Zombies
-            Zombie zombie1 = new Zombie();
-            zombie1.Transform.Position.x = 450;
-            zombie1.Transform.Position.y = 150;
-            zombie1.Transform.Scale.x = 0.35f;
-            zombie1.Transform.Scale.y = 0.35f;
-            zombieManager.AddEnemy(zombie1);
-
-            Zombie zombie2 = new Zombie();
-            zombie2.Transform.Position.x = 700;
-            zombie2.Transform.Position.y = 400;
-            zombie2.Transform.Scale.x = 0.35f;
-            zombie2.Transform.Scale.y = 0.35f;
-            zombieManager.AddEnemy(zombie2);
+            zombieManager.AddEnemy(new Zombie(450,300));
+            zombieManager.AddEnemy(new Zombie(700,400));
+            zombieManager.AddEnemy(new Zombie(200, 600));
 
             while (Engine.IsWindowOpen)
             {
@@ -68,12 +63,17 @@ namespace EngineGDI
         static void Update()
         {
             currentMsg = "Sin colisiones";
+            if (Engine.IsKeyDown(Keys.Escape))
+            {
+                //cerrar programa
+            }
             cursor.Update();
             zombieManager.UpdateAll();
         }
 
         static void Render()
         {
+            tablero.Render();
             cursor.Render();
             zombieManager.RenderAll();
         }
