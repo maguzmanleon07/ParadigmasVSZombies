@@ -32,7 +32,7 @@ namespace EngineGDI
             cursor = new Cursor("Texturas/test.png", 100, 100, 0.35f, 0.35f, 300);
 
             //El fondo de la pantalla
-            tablero = new Tablero();
+            tablero = new Tablero(SCREEN_WIDTH/2,SCREEN_HEIGHT/2);
 ;
             // Enemy = Zombies
             zombieManager.AddEnemy(new Zombie(450,300));

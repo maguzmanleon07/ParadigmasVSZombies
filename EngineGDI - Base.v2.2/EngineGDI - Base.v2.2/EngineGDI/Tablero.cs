@@ -7,27 +7,16 @@ public class Tablero
     private string name;
 
     public Transform Transform { get; set; }
-
-    private string texture;
-    public string Texture
-    {
-        get
-        {
-            return texture;
-        }
-        set
-        {
-            texture = value;
-        }
-    }
-    public Tablero()
+    private TextureHandler texture { get; set; }
+    public Tablero(float posX, float posY)
     {
         Transform = new Transform();
-        Transform.Position.x = 0;
-        Transform.Position.y = 0;
-        Transform.Scale.x = 1;
-        Transform.Scale.y = 1;
-        texture = "Texturas/lawn.png";
+        Transform.Position.x = posX;
+        Transform.Position.y = posY;
+        Transform.Scale.x = 100;
+        Transform.Scale.y = 100;
+        
+        texture = new TextureHandler(this.Transform,"Texturas/lawn.png");
     }
     public void Update()
     {
@@ -35,6 +24,6 @@ public class Tablero
     }
     public void Render()
     {
-        Engine.Draw(Texture, Transform.Position.x, Transform.Position.y, Transform.Scale.x, Transform.Scale.y, 0, 0, 0);
+        Engine.Draw(texture.Texture, texture.Pivot.x, texture.Pivot.y, texture.Width, texture.Height, 0, 0, 0);
     }
 }
