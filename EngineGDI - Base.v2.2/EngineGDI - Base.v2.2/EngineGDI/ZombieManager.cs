@@ -12,15 +12,15 @@ namespace EngineGDI
                 EnemyList.Add(enemy);
         }
 
-        public bool IsCollidingWithAny(Cursor character)
+        public Zombie CollidingWithAny(Cursor character)
         {
             foreach (Zombie enemy in EnemyList)
             {
-                if (Collision.IsColliding(character, enemy))
-                    return true;
+                if (Collision.IsColliding(character.Transform, enemy.Transform))
+                    return enemy;
             }
 
-            return false;
+            return null;
         }
 
         public void UpdateAll()

@@ -8,8 +8,10 @@ public class TextureHandler
     private float imgWidth;
     private float imgHeight;
     public Vector2 Pivot;
+    public Vector2 Offset;
     public float Width { get; set; }
     public float Height { get; set; }
+    public float Angle  { get; set; }
     public string Texture { get; set; }
     public TextureHandler(Transform transform, string path)
 	{
@@ -19,11 +21,25 @@ public class TextureHandler
         imgHeight = Image.FromFile(Texture).Height;
         //transform contiene el numero de pixeles que queremos que la imagen ocupe
         //este codigo calcula la escala que vamos a meter en Draw() para que se exactamente ese tamaño
-        Width = transform.Scale.x / imgWidth;
-        Height = transform.Scale.y / imgHeight;
+        Width = transform.Size.x / imgWidth;
+        Height = transform.Size.y / imgHeight;
         //transform contiene la posicion al centro del objeto
         //Pivot es la posicion en la esquina usada para la funcion Draw()
-        Pivot.x = transform.Position.x - transform.Scale.x/2;
-        Pivot.y = transform.Position.y - transform.Scale.y/2;
+        Pivot.x = transform.Position.x - transform.Size.x/2;
+        Pivot.y = transform.Position.y - transform.Size.y/2;
+        //unused draw features
+        Angle = 0;
+        Offset = new Vector2(0,0);
+    }
+    public void Update(Transform transform)
+    {
+        Width = transform.Size.x / imgWidth;
+        Height = transform.Size.y / imgHeight;
+        Pivot.x = transform.Position.x - transform.Size.x / 2;
+        Pivot.y = transform.Position.y - transform.Size.y / 2;
+    }
+    public void Draw()
+    {
+        Engine.Draw(Texture, Pivot.x, Pivot.y, Width, Height, Angle, Offset.x, Offset.y);
     }
 }

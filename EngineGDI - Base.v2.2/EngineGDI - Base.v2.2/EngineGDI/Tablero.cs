@@ -7,23 +7,20 @@ public class Tablero
     private string name;
 
     public Transform Transform { get; set; }
-    private TextureHandler texture { get; set; }
-    public Tablero(float posX, float posY)
+    private TextureHandler textureHandler { get; set; }
+    public Tablero(float width, float height, string path)
     {
         Transform = new Transform();
-        Transform.Position.x = posX;
-        Transform.Position.y = posY;
-        Transform.Scale.x = 100;
-        Transform.Scale.y = 100;
-        
-        texture = new TextureHandler(this.Transform,"Texturas/lawn.png");
+        Transform.Position = new Vector2( width/2, height / 2);
+        Transform.Size = new Vector2(width, height);
+        textureHandler = new TextureHandler(this.Transform,path);
     }
     public void Update()
     {
-        
+
     }
     public void Render()
     {
-        Engine.Draw(texture.Texture, texture.Pivot.x, texture.Pivot.y, texture.Width, texture.Height, 0, 0, 0);
+        textureHandler.Draw();
     }
 }
