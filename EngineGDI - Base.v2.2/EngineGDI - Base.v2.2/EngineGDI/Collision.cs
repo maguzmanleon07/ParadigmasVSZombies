@@ -11,7 +11,7 @@ namespace EngineGDI
                 objectA.Position.x - objectA.Size.x / 2,
                 objectA.Position.y - objectA.Size.y / 2,
                 objectA.Size.x,
-                objectA.Size.y)º;
+                objectA.Size.y);
 
             RectangleF objectBBounds = new RectangleF(
                 objectB.Position.x - objectB.Size.x / 2,
