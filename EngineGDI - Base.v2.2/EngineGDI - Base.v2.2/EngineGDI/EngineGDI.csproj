@@ -49,10 +49,13 @@
     <Compile Include="Collision.cs" />
     <Compile Include="Cursor.cs" />
     <Compile Include="Engine.cs" />
+    <Compile Include="PlantGrid.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="Projectile.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Tablero.cs" />
+    <Compile Include="Board.cs" />
     <Compile Include="TextureHandler.cs" />
+    <Compile Include="TiledPos.cs" />
     <Compile Include="Transform.cs" />
     <Compile Include="Vector2.cs" />
     <Compile Include="Zombie.cs" />

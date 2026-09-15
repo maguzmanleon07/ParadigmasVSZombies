@@ -2,7 +2,7 @@ using System.Drawing;
 
 namespace EngineGDI
 {
-    // Colisión AABB: compara los rectángulos de dos objetos.
+    // Collision AABB: compares the rectangles of both objects
     public static class Collision
     {
         public static bool IsColliding(Transform objectA, Transform objectB)

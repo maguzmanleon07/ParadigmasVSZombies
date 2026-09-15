@@ -25,7 +25,7 @@ namespace EngineGDI
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
 
         public static Cursor cursor;
-        public static Tablero tablero;
+        public static Board board;
         public static ZombieManager zombieManager = new ZombieManager();
 
         [STAThread]
@@ -42,7 +42,7 @@ namespace EngineGDI
             cursor = new Cursor();
 
             //El fondo de la pantalla
-            tablero = new Tablero(SCREEN_WIDTH,SCREEN_HEIGHT, BG1_IMG);
+            board = new Board(SCREEN_WIDTH,SCREEN_HEIGHT, BG1_IMG);
 
             // los detalles individuales de los zombies aparte de posicion initial se edita en el constructor
             zombieManager.AddEnemy(new Zombie(new Vector2(450,400)));
@@ -72,7 +72,7 @@ namespace EngineGDI
 
         static void Update()
         {
-            currentMsg = "Sin colisiones";
+            currentMsg = "No collisions";
             if (Engine.IsKeyDown(Keys.Escape)) Application.Exit();
             cursor.Update();
             zombieManager.UpdateAll();
@@ -80,7 +80,7 @@ namespace EngineGDI
 
         static void Render()
         {
-            tablero.Render();
+            board.Render();
             cursor.Render();
             zombieManager.RenderAll();
         }
