@@ -5,21 +5,22 @@ namespace EngineGDI
     // Colisión AABB: compara los rectángulos de dos objetos.
     public static class Collision
     {
-        public static bool IsColliding(Cursor character, Zombie enemy)
+        public static bool IsColliding(Transform objectA, Transform objectB)
         {
-            RectangleF characterBounds = new RectangleF(
-                character.Transform.Position.x,
-                character.Transform.Position.y,
-                character.Width * character.Transform.Scale.x,
-                character.Height * character.Transform.Scale.y);
+            RectangleF objectABounds = new RectangleF(
+                objectA.Position.x - objectA.Size.x / 2,
+                objectA.Position.y - objectA.Size.y / 2,
+                objectA.Size.x,
+                objectA.Size.y)º;
 
-            RectangleF enemyBounds = new RectangleF(
-                enemy.Transform.Position.x,
-                enemy.Transform.Position.y,
-                enemy.Width * enemy.Transform.Scale.x,
-                enemy.Height * enemy.Transform.Scale.y);
+            RectangleF objectBBounds = new RectangleF(
+                objectB.Position.x - objectB.Size.x / 2,
+                objectB.Position.y - objectB.Size.y / 2,
+                objectB.Size.x,
+                objectB.Size.y);
 
-            return characterBounds.IntersectsWith(enemyBounds);
+            return objectABounds.IntersectsWith(objectBBounds);
         }
+
     }
 }

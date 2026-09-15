@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Windows.Forms;
 
 namespace EngineGDI
 {
@@ -15,7 +16,16 @@ namespace EngineGDI
         static int SCREEN_WIDTH = 1024;
         static int SCREEN_HEIGHT = 780;
 
+        public static Vector2 ZOMBIE_SIZE = new Vector2(100,200);
+        public static Vector2 CURSOR_SIZE = new Vector2(100,100);
+        public static Vector2 CURSOR_START_POS = new Vector2(100, 100);
+
+        public static string CURSOR_IMG = "Texturas/DONOTDELETE.png";
+        public static string BG1_IMG = "Texturas/lawn.png";
+        public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
+
         public static Cursor cursor;
+        public static Tablero tablero;
         public static ZombieManager zombieManager = new ZombieManager();
 
         [STAThread]
@@ -23,26 +33,21 @@ namespace EngineGDI
         {
             Engine.Initialize("PvZ", SCREEN_WIDTH, SCREEN_HEIGHT, false);
 
+            
             startTime = DateTime.Now;
             lastFrameTime = 0;
+            
 
-            // Character = Cursor
-            cursor = new Cursor("Texturas/test.png", 100, 100, 0.35f, 0.35f, 300);
+            // el cursor se crea una vez y sus detalles se editan dentro de su constructor
+            cursor = new Cursor();
 
-            // Enemy = Zombies
-            Zombie zombie1 = new Zombie();
-            zombie1.Transform.Position.x = 450;
-            zombie1.Transform.Position.y = 150;
-            zombie1.Transform.Scale.x = 0.35f;
-            zombie1.Transform.Scale.y = 0.35f;
-            zombieManager.AddEnemy(zombie1);
+            //El fondo de la pantalla
+            tablero = new Tablero(SCREEN_WIDTH,SCREEN_HEIGHT, BG1_IMG);
 
-            Zombie zombie2 = new Zombie();
-            zombie2.Transform.Position.x = 700;
-            zombie2.Transform.Position.y = 400;
-            zombie2.Transform.Scale.x = 0.35f;
-            zombie2.Transform.Scale.y = 0.35f;
-            zombieManager.AddEnemy(zombie2);
+            // los detalles individuales de los zombies aparte de posicion initial se edita en el constructor
+            zombieManager.AddEnemy(new Zombie(new Vector2(450,400)));
+            zombieManager.AddEnemy(new Zombie(new Vector2(550,400)));
+            zombieManager.AddEnemy(new Zombie(new Vector2(650,400)));
 
             while (Engine.IsWindowOpen)
             {
@@ -68,12 +73,14 @@ namespace EngineGDI
         static void Update()
         {
             currentMsg = "Sin colisiones";
+            if (Engine.IsKeyDown(Keys.Escape)) Application.Exit();
             cursor.Update();
             zombieManager.UpdateAll();
         }
 
         static void Render()
         {
+            tablero.Render();
             cursor.Render();
             zombieManager.RenderAll();
         }
