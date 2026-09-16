@@ -18,7 +18,7 @@ namespace EngineGDI
 
         public static Vector2 ZOMBIE_SIZE = new Vector2(100,200);
         public static Vector2 CURSOR_SIZE = new Vector2(100,100);
-        public static Vector2 CURSOR_START_POS = new Vector2(100, 100);
+        //public static Vector2 CURSOR_START_POS = new Vector2(100, 100);
 
         public static string CURSOR_IMG = "Texturas/DONOTDELETE.png";
         public static string BG1_IMG = "Texturas/lawn.png";
@@ -26,6 +26,7 @@ namespace EngineGDI
 
         public static Cursor cursor;
         public static Board board;
+
         public static ZombieManager zombieManager = new ZombieManager();
 
         [STAThread]
@@ -36,18 +37,17 @@ namespace EngineGDI
             
             startTime = DateTime.Now;
             lastFrameTime = 0;
-            
+          
+            //El fondo de la pantalla
+            board = new Board(SCREEN_WIDTH,SCREEN_HEIGHT, BG1_IMG);
 
             // el cursor se crea una vez y sus detalles se editan dentro de su constructor
             cursor = new Cursor();
 
-            //El fondo de la pantalla
-            board = new Board(SCREEN_WIDTH,SCREEN_HEIGHT, BG1_IMG);
-
             // los detalles individuales de los zombies aparte de posicion initial se edita en el constructor
-            zombieManager.AddEnemy(new Zombie(new Vector2(450,400)));
-            zombieManager.AddEnemy(new Zombie(new Vector2(550,400)));
-            zombieManager.AddEnemy(new Zombie(new Vector2(650,400)));
+            //zombieManager.AddEnemy(new Zombie(new Vector2(450,400)));
+            //zombieManager.AddEnemy(new Zombie(new Vector2(550,400)));
+            //zombieManager.AddEnemy(new Zombie(new Vector2(650,400)));
 
             while (Engine.IsWindowOpen)
             {
