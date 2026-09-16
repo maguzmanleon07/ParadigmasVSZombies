@@ -2,13 +2,13 @@
 using System;
 using System.Windows.Forms;
 
-public class Tablero
+public class Board
 {
     private string name;
 
     public Transform Transform { get; set; }
     private TextureHandler textureHandler { get; set; }
-    public Tablero(float width, float height, string path)
+    public Board(float width, float height, string path)
     {
         Transform = new Transform();
         Transform.Position = new Vector2( width/2, height / 2);

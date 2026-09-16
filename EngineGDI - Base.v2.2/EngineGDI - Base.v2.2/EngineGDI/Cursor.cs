@@ -1,18 +1,19 @@
 ﻿using EngineGDI;
-using System;
-using System.IO;
 using System.Windows.Forms;
 
 public class Cursor
 {
     private string name;
 
+    private float MovementCooldown = 0.125f;
+    private float movementTimer;
+    public TiledPos TiledPos { get; set; }
     public Transform Transform { get; set; }
     public Vector2 Velocity;
     private float hp;
     private float speed;
-    public float Speed 
-    { 
+    public float Speed
+    {
         get
         {
             return speed;
@@ -24,11 +25,16 @@ public class Cursor
     }
     public TextureHandler textureHandler { get; set; }
 
+    private bool is_active = true;
+
     public Cursor()
     {
         Transform = new Transform();
-        Velocity = new Vector2(0,0);
+        Velocity = new Vector2(0, 0);
         Transform.Position = Program.CURSOR_START_POS;
+        TiledPos = new TiledPos(0, 0);
+        movementTimer = MovementCooldown;
+        Transform.Position = TiledPos.TiledTransform();
         Transform.Size = Program.CURSOR_SIZE;
         speed = 300;
         hp = 100;
@@ -36,35 +42,72 @@ public class Cursor
     }
     public void Update()
     {
-        Velocity = new Vector2 (0,0);
-        if (Engine.IsKeyDown(Keys.A)||Engine.IsKeyDown(Keys.Left))
-        {
-            Velocity.x = Speed * -1;
-        }
-        if (Engine.IsKeyDown(Keys.D)|| Engine.IsKeyDown(Keys.Right))
-        {
-            Velocity.x = Speed * 1;
-        }
-        if (Engine.IsKeyDown(Keys.W)|| Engine.IsKeyDown(Keys.Up))
-        {
-            Velocity.y = Speed * -1;
-        }
-        if (Engine.IsKeyDown(Keys.S)|| Engine.IsKeyDown(Keys.Down))
-        {
-            Velocity.y = Speed * 1;
-        }
+        if (!is_active)
+            return;
+        movementTimer -= Program.deltaTime;
+        if (movementTimer < 0) movementTimer = 0;
 
-        // la velocidad solo se aplica si el jugador no esta collisionando con ningun zombie
-        if (Program.zombieManager.CollidingWithAny(Program.cursor) == null)
+        if (movementTimer == 0)
         {
             Transform.Position.x += Velocity.x * Program.deltaTime;
             Transform.Position.y += Velocity.y * Program.deltaTime;
+            if (Engine.IsKeyDown(Keys.A) || Engine.IsKeyDown(Keys.Left))
+            {
+                if (TiledPos.MoveTile(-1, 0))
+                {
+                    Transform.Position = TiledPos.TiledTransform();
+                    movementTimer = MovementCooldown;
+                }
+                else
+                {
+                    //implement error feedbacklater
+                }
+
+            }
+            if (Engine.IsKeyDown(Keys.D) || Engine.IsKeyDown(Keys.Right))
+            {
+                if (TiledPos.MoveTile(1, 0))
+                {
+                    Transform.Position = TiledPos.TiledTransform();
+                    movementTimer = MovementCooldown;
+                }
+                else
+                {
+                    //implement error feedbacklater
+                }
+            }
+            if (Engine.IsKeyDown(Keys.W) || Engine.IsKeyDown(Keys.Up))
+            {
+                if (TiledPos.MoveTile(0, -1))
+                {
+                    Transform.Position = TiledPos.TiledTransform();
+                    movementTimer = MovementCooldown;
+                }
+                else
+                {
+                    //implement error feedbacklater
+                }
+            }
+            if (Engine.IsKeyDown(Keys.S) || Engine.IsKeyDown(Keys.Down))
+            {
+                if (TiledPos.MoveTile(0, 1))
+                {
+                    Transform.Position = TiledPos.TiledTransform();
+                    movementTimer = MovementCooldown;
+                }
+                else
+                {
+                    //implement error feedbacklater
+                }
+            }
         }
 
         textureHandler.Update(Transform);
     }
     public void Render()
     {
+        if (!is_active)
+            return;
         textureHandler.Draw();
     }
 }

@@ -48,7 +48,7 @@ namespace EngineGDI
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
 
         public static Cursor cursor;
-        public static Tablero tablero;
+        public static Board board;
         public static ZombieManager zombieManager = new ZombieManager();
 
         [STAThread]
@@ -59,7 +59,7 @@ namespace EngineGDI
             startTime = DateTime.Now;
             lastFrameTime = 0;
 
-            tablero = new Tablero(SCREEN_WIDTH, SCREEN_HEIGHT, BG1_IMG);
+            board = new Board(SCREEN_WIDTH, SCREEN_HEIGHT, BG1_IMG);
             ResetGame();
 
             while (Engine.IsWindowOpen)
@@ -255,7 +255,7 @@ namespace EngineGDI
 
             if (currentState == GameState.Menu)
             {
-                tablero.Render();
+                board.Render();
                 Engine.DebugLog("=== MENU PRINCIPAL ===");
                 Engine.DebugLog(selectedMenuIndex == 0 ? "> [ JUGAR ]" : "  Jugar");
                 Engine.DebugLog(selectedMenuIndex == 1 ? "> [ OPCIONES ]" : "  Opciones");
@@ -264,7 +264,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Options)
             {
-                tablero.Render();
+                board.Render();
                 Engine.DebugLog("=== MENU OPCIONES ===");
                 Engine.DebugLog($"Brillo actual: {(int)(brightness * 100)}%");
                 Engine.DebugLog("Usa A/D o Flechas Izq/Der para ajustar el brillo.");
@@ -272,7 +272,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Playing)
             {
-                tablero.Render();
+                board.Render();
                 cursor.Render();
                 zombieManager.RenderAll();
 
@@ -284,7 +284,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Victory)
             {
-                tablero.Render();
+                board.Render();
                 Engine.DebugLog("=== ¡VICTORIA! ===");
                 Engine.DebugLog("¡Ganaste la partida!");
                 Engine.DebugLog("");
@@ -292,7 +292,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Defeat)
             {
-                tablero.Render();
+                board.Render();
                 Engine.DebugLog("=== DERROTA ===");
                 Engine.DebugLog("Los zombies ganaron esta vez...");
                 Engine.DebugLog("");
