@@ -8,7 +8,9 @@ namespace EngineGDI
     {
         Menu,
         Options,
-        Playing
+        Playing,
+        Victory,
+        Defeat
     }
 
     static class Program
@@ -24,6 +26,15 @@ namespace EngineGDI
         public static GameState currentState = GameState.Menu;
         public static int selectedMenuIndex = 0; // 0: Jugar, 1: Opciones, 2: Salir
         public static float brightness = 1.0f;     // Control de brillo
+
+ 
+        public static int selectedResultIndex = 0; 
+        public static float resultTimer = 0f;    
+        const float RESULT_INPUT_DELAY = 0.6f;  
+
+        // Estado de la partida
+        public static bool gameInProgress = false;  // hay una partida empezada (para "Jugar" desde el menú)
+        public static float playTime = 0f;          // segundos jugados en la partida actual
 
         static int SCREEN_WIDTH = 1024;
         static int SCREEN_HEIGHT = 780;
@@ -48,12 +59,8 @@ namespace EngineGDI
             startTime = DateTime.Now;
             lastFrameTime = 0;
 
-            cursor = new Cursor();
             tablero = new Tablero(SCREEN_WIDTH, SCREEN_HEIGHT, BG1_IMG);
-
-            zombieManager.AddEnemy(new Zombie(new Vector2(450, 400)));
-            zombieManager.AddEnemy(new Zombie(new Vector2(550, 400)));
-            zombieManager.AddEnemy(new Zombie(new Vector2(650, 400)));
+            ResetGame();
 
             while (Engine.IsWindowOpen)
             {
@@ -74,13 +81,12 @@ namespace EngineGDI
 
                 if (showDebug)
                 {
-                    // Nota: Los logs del menú se limpian y dibujan dentro de Render() para cada estado.
+                    
                 }
                 Engine.Window.Invalidate();
             }
         }
 
-        // Función auxiliar Clamp compatible con .NET Framework 4.8
         public static float Clamp(float value, float min, float max)
         {
             if (value < min) return min;
@@ -88,24 +94,80 @@ namespace EngineGDI
             return value;
         }
 
+        static void ResetGame()
+        {
+            cursor = new Cursor();
+
+            zombieManager = new ZombieManager();
+            zombieManager.AddEnemy(new Zombie(new Vector2(450, 400)));
+            zombieManager.AddEnemy(new Zombie(new Vector2(550, 400)));
+            zombieManager.AddEnemy(new Zombie(new Vector2(650, 400)));
+
+            playTime = 0f;
+        }
+
+        static void StartNewGame()
+        {
+            ResetGame();
+            gameInProgress = true;
+            currentState = GameState.Playing;
+        }
+
+
+        public static void Win()
+        {
+            EndGame(GameState.Victory);
+        }
+
+        public static void Lose()
+        {
+            EndGame(GameState.Defeat);
+        }
+
+        static void EndGame(GameState result)
+        {
+            if (currentState != GameState.Playing)
+                return;
+
+            gameInProgress = false;
+            selectedResultIndex = 0;
+            resultTimer = 0f;
+            currentState = result;
+        }
+      
+        static void ConsumeKeys(params Keys[] keys)
+        {
+            foreach (Keys key in keys)
+                Engine.IsKeyPressed(key);
+        }
         static void Update()
         {
-            // Salir del juego o retroceder con Escape o Backspace
-            if (Engine.IsKeyDown(Keys.Escape) || Engine.IsKeyPressed(Keys.Back))
+            if (currentState == GameState.Victory || currentState == GameState.Defeat)
             {
-                if (currentState == GameState.Options)
-                    currentState = GameState.Menu;
-                else if (currentState == GameState.Playing)
-                    currentState = GameState.Menu;
-                else if (currentState == GameState.Menu && Engine.IsKeyPressed(Keys.Back))
+                resultTimer += deltaTime;
+                if (resultTimer < RESULT_INPUT_DELAY)
                 {
-                    // Si estás en el menú principal y presionas Backspace, puedes salir opcionalmente
-                    // Application.Exit();
+                    ConsumeKeys(Keys.Escape, Keys.Back, Keys.Enter, Keys.Space,
+                                Keys.W, Keys.S, Keys.Up, Keys.Down);
+                    return;
                 }
-                else if (Engine.IsKeyDown(Keys.Escape))
+            }
+
+           
+            bool escape = Engine.IsKeyPressed(Keys.Escape);
+            bool backspace = Engine.IsKeyPressed(Keys.Back);
+            if (escape || backspace)
+            {
+                if (currentState == GameState.Menu)
                 {
-                    Application.Exit();
+                    if (escape)
+                        Application.Exit();
                 }
+                else
+                {
+                    currentState = GameState.Menu;
+                }
+                return;
             }
 
             if (currentState == GameState.Menu)
@@ -122,7 +184,12 @@ namespace EngineGDI
                 if (Engine.IsKeyPressed(Keys.Enter) || Engine.IsKeyPressed(Keys.Space))
                 {
                     if (selectedMenuIndex == 0)
-                        currentState = GameState.Playing;
+                    {
+                        if (gameInProgress)
+                            currentState = GameState.Playing;
+                        else
+                            StartNewGame();
+                    }
                     else if (selectedMenuIndex == 1)
                         currentState = GameState.Options;
                     else if (selectedMenuIndex == 2)
@@ -142,9 +209,40 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Playing)
             {
+                playTime += deltaTime;
+
                 currentMsg = "Sin colisiones";
                 cursor.Update();
                 zombieManager.UpdateAll();
+
+
+                if (showDebug)
+                {
+
+                    if (Engine.IsKeyPressed(Keys.F1)) Win();
+                    if (Engine.IsKeyPressed(Keys.F2)) Lose();
+                }
+            }
+            else if (currentState == GameState.Victory || currentState == GameState.Defeat)
+            {
+                if (Engine.IsKeyPressed(Keys.Down) || Engine.IsKeyPressed(Keys.S))
+                {
+                    selectedResultIndex = (selectedResultIndex + 1) % 3;
+                }
+                if (Engine.IsKeyPressed(Keys.Up) || Engine.IsKeyPressed(Keys.W))
+                {
+                    selectedResultIndex = (selectedResultIndex - 1 + 3) % 3;
+                }
+
+                if (Engine.IsKeyPressed(Keys.Enter) || Engine.IsKeyPressed(Keys.Space))
+                {
+                    if (selectedResultIndex == 0)
+                        StartNewGame();
+                    else if (selectedResultIndex == 1)
+                        currentState = GameState.Menu;
+                    else if (selectedResultIndex == 2)
+                        Application.Exit();
+                }
             }
         }
 
@@ -181,8 +279,37 @@ namespace EngineGDI
                 if (showDebug)
                 {
                     Engine.DebugLog(currentMsg);
+                    Engine.DebugLog("[Debug] F1: victoria   F2: derrota");
                 }
             }
+            else if (currentState == GameState.Victory)
+            {
+                tablero.Render();
+                Engine.DebugLog("=== ¡VICTORIA! ===");
+                Engine.DebugLog("¡Ganaste la partida!");
+                Engine.DebugLog("");
+                RenderResultOptions();
+            }
+            else if (currentState == GameState.Defeat)
+            {
+                tablero.Render();
+                Engine.DebugLog("=== DERROTA ===");
+                Engine.DebugLog("Los zombies ganaron esta vez...");
+                Engine.DebugLog("");
+                RenderResultOptions();
+            }
+        }
+
+        static void RenderResultOptions()
+        {
+
+            if (resultTimer < RESULT_INPUT_DELAY)
+                return;
+
+            Engine.DebugLog(selectedResultIndex == 0 ? "> [ JUGAR DE NUEVO ]" : "  Jugar de nuevo");
+            Engine.DebugLog(selectedResultIndex == 1 ? "> [ MENU PRINCIPAL ]" : "  Menú principal");
+            Engine.DebugLog(selectedResultIndex == 2 ? "> [ SALIR ]" : "  Salir");
+            Engine.DebugLog("Usa W/S o Flechas para navegar, ENTER para seleccionar.");
         }
     }
 }
