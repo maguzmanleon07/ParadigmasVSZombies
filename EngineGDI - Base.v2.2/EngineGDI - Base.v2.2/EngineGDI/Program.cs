@@ -40,15 +40,20 @@ namespace EngineGDI
         static int SCREEN_HEIGHT = 780;
 
         public static Vector2 ZOMBIE_SIZE = new Vector2(100, 200);
+        public static Vector2 PLANT_SIZE = new Vector2(100, 100);
+        public static Vector2 PROJCTL_SIZE = new Vector2(50, 50);
         public static Vector2 CURSOR_SIZE = new Vector2(100, 100);
         public static Vector2 CURSOR_START_POS = new Vector2(100, 100);
 
         public static string CURSOR_IMG = "Texturas/DONOTDELETE.png";
         public static string BG1_IMG = "Texturas/lawn.png";
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
+        public static string PROJCTL_IMG = "Texturas/DONOTDELETE.png";
+        public static string PLANT_IMG = "Texturas/test.png";
 
         public static Cursor cursor;
         public static Board board;
+        public static Plant plant;
         public static ZombieManager zombieManager = new ZombieManager();
 
         [STAThread]
@@ -73,7 +78,7 @@ namespace EngineGDI
                 Update();
                 Render();
 
-                // Aplicar brillo al color de fondo (usando la función auxiliar Clamp para .NET Framework 4.8)
+                // 
                 int r = (int)(0 * brightness);
                 int g = (int)(0 * brightness);
                 int b = (int)(0 * brightness);
@@ -97,6 +102,8 @@ namespace EngineGDI
         static void ResetGame()
         {
             cursor = new Cursor();
+
+            plant = new Plant(1, 1);
 
             zombieManager = new ZombieManager();
             zombieManager.AddEnemy(new Zombie(new Vector2(450, 400)));
@@ -213,6 +220,7 @@ namespace EngineGDI
 
                 currentMsg = "Sin colisiones";
                 cursor.Update();
+                plant.Update();
                 zombieManager.UpdateAll();
 
 
@@ -273,6 +281,7 @@ namespace EngineGDI
             else if (currentState == GameState.Playing)
             {
                 board.Render();
+                plant.Render();
                 cursor.Render();
                 zombieManager.RenderAll();
 

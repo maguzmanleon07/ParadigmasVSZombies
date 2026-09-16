@@ -50,6 +50,7 @@
     <Compile Include="Collision.cs" />
     <Compile Include="Cursor.cs" />
     <Compile Include="Engine.cs" />
+    <Compile Include="Plant.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Projectile.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -86,6 +87,7 @@
     <Content Include="Texturas\DONOTDELETE.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Texturas\ALSONOTDELETE.png" />
     <Content Include="Texturas\lawn.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
