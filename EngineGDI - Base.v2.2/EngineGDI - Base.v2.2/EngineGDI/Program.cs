@@ -111,9 +111,6 @@ namespace EngineGDI
             plant = new Plant(1, 1);
 
             zombieManager = new ZombieManager();
-            zombieManager.AddEnemy(new Zombie(new Vector2(450, 400)));
-            zombieManager.AddEnemy(new Zombie(new Vector2(550, 400)));
-            zombieManager.AddEnemy(new Zombie(new Vector2(650, 400)));
 
             playTime = 0f;
         }

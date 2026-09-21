@@ -35,7 +35,7 @@ public class Zombie
     {
         Transform = new Transform();
         Transform.Size = Program.ZOMBIE_SIZE;
-        speed = 5f;
+        speed = 15f;
 
         hp = 100;
         textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
@@ -44,7 +44,7 @@ public class Zombie
     {
         Transform = new Transform(transformPosition.x,transformPosition.y);
         Transform.Size = Program.ZOMBIE_SIZE;
-        speed = 5f;
+        speed = 15f;
         hp = 100;
         textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
     }
