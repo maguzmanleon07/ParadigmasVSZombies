@@ -53,7 +53,7 @@ public class Zombie
     {
         Vector2 position = Transform.Position;
 
-        position.x -= speed *= Program.deltaTime;
+        position.x -= speed * Program.deltaTime;
 
         Transform.Position = position;
 
