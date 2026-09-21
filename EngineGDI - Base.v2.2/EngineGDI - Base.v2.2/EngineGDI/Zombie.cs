@@ -22,11 +22,20 @@ public class Zombie
         }
     }
     public TextureHandler textureHandler { get; set; }
+
+    public bool IsDead
+    {
+        get
+        {
+            return hp <= 0;
+        }
+    }
+
     public Zombie()
     {
         Transform = new Transform();
         Transform.Size = Program.ZOMBIE_SIZE;
-        speed = 0.5f;
+        speed = 5f;
 
         hp = 100;
         textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
@@ -35,14 +44,25 @@ public class Zombie
     {
         Transform = new Transform(transformPosition.x,transformPosition.y);
         Transform.Size = Program.ZOMBIE_SIZE;
-        speed = 0.5f;
+        speed = 5f;
         hp = 100;
         textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
     }
 
     public void Update()
     {
+        Vector2 position = Transform.Position;
 
+        position.x -= speed *= Program.deltaTime;
+
+        Transform.Position = position;
+
+        textureHandler.Update(Transform);
+    }
+
+    public void ZombieTakeDamage(float damage) 
+    {
+        hp -= damage;
     }
     public void Render()
     {

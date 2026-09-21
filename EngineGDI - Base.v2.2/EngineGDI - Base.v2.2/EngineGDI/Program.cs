@@ -75,19 +75,24 @@ namespace EngineGDI
                 deltaTime = currentTime - lastFrameTime;
                 lastFrameTime = currentTime;
 
-                Update();
-                Render();
-
-                // 
+                // Limpiar la pantalla ANTES de dibujar
                 int r = (int)(0 * brightness);
                 int g = (int)(0 * brightness);
                 int b = (int)(0 * brightness);
-                Engine.Clear(Color.FromArgb((int)Clamp(r, 0, 255), (int)Clamp(g, 0, 255), (int)Clamp(b, 0, 255)));
+
+                Engine.Clear(Color.FromArgb(
+                    (int)Clamp(r, 0, 255),
+                    (int)Clamp(g, 0, 255),
+                    (int)Clamp(b, 0, 255)
+                ));
+
+                Update();
+                Render();
 
                 if (showDebug)
                 {
-                    
                 }
+
                 Engine.Window.Invalidate();
             }
         }

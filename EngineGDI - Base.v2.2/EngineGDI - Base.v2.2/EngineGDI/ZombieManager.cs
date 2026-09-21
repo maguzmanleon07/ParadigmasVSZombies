@@ -25,8 +25,23 @@ namespace EngineGDI
 
         public void UpdateAll()
         {
-            foreach (Zombie enemy in EnemyList)
+            for (int i = EnemyList.Count - 1; i >= 0; i--)
+            {
+                Zombie enemy = EnemyList[i];
+
                 enemy.Update();
+
+                if (enemy.Transform.Position.x <= 0)
+                {
+                    Program.Lose();
+                    return;
+                }
+
+                if (enemy.IsDead)
+                {
+                    EnemyList.RemoveAt(i);
+                }
+            }
         }
 
         public void RenderAll()
