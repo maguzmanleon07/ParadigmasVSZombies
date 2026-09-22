@@ -89,6 +89,9 @@
     <Content Include="Sonido\debugA.mp3" />
     <Content Include="Sonido\debugB.mp3" />
     <Content Include="Sonido\debugC.mp3" />
+    <Content Include="Texturas\cursor.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Texturas\DONOTDELETE.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

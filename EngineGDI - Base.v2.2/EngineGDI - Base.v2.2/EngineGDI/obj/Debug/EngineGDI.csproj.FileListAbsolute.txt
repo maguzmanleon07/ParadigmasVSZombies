@@ -165,3 +165,4 @@ C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
 C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\projectile.png
+C:\Users\Admin\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\cursor.png

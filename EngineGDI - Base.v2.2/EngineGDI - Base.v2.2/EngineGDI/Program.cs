@@ -45,7 +45,7 @@ namespace EngineGDI
         public static Vector2 CURSOR_SIZE = new Vector2(100, 100);
         public static Vector2 CURSOR_START_POS = new Vector2(100, 100);
 
-        public static string CURSOR_IMG = "Texturas/DONOTDELETE.png";
+        public static string CURSOR_IMG = "Texturas/cursor.png";
         public static string BG1_IMG = "Texturas/lawn.png";
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
         public static string PROJCTL_IMG = "Texturas/projectile.png";
@@ -108,7 +108,6 @@ namespace EngineGDI
         static void ResetGame()
         {
             GameManager.cursor = new Cursor();
-
 
             zombieManager = new ZombieManager();
 
@@ -264,7 +263,7 @@ namespace EngineGDI
 
             if (currentState == GameState.Menu)
             {
-                GameManager.board.Render();
+                //GameManager.board.Render();
                 Engine.DebugLog("=== MENU PRINCIPAL ===");
                 Engine.DebugLog(selectedMenuIndex == 0 ? "> [ JUGAR ]" : "  Jugar");
                 Engine.DebugLog(selectedMenuIndex == 1 ? "> [ OPCIONES ]" : "  Opciones");
@@ -273,10 +272,10 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Options)
             {
-                GameManager.board.Render();
+                //GameManager.board.Render();
                 Engine.DebugLog("=== MENU OPCIONES ===");
-                Engine.DebugLog($"Brillo actual: {(int)(brightness * 100)}%");
-                Engine.DebugLog("Usa A/D o Flechas Izq/Der para ajustar el brillo.");
+                //Engine.DebugLog($"Brillo actual: {(int)(brightness * 100)}%");
+                //Engine.DebugLog("Usa A/D o Flechas Izq/Der para ajustar el brillo.");
                 Engine.DebugLog("Presiona ESC o BACKSPACE para volver al Menú Principal.");
             }
             else if (currentState == GameState.Playing)
@@ -288,13 +287,13 @@ namespace EngineGDI
 
                 if (showDebug)
                 {
-                    Engine.DebugLog(currentMsg);
-                    Engine.DebugLog("[Debug] F1: victoria   F2: derrota");
+                    //Engine.DebugLog(currentMsg);
+                    //Engine.DebugLog("[Debug] F1: victoria   F2: derrota");
                 }
             }
             else if (currentState == GameState.Victory)
             {
-                GameManager.board.Render();
+                //GameManager.board.Render();
                 Engine.DebugLog("=== ¡VICTORIA! ===");
                 Engine.DebugLog("¡Ganaste la partida!");
                 Engine.DebugLog("");
@@ -302,7 +301,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Defeat)
             {
-                GameManager.board.Render();
+                //GameManager.board.Render();
                 Engine.DebugLog("=== DERROTA ===");
                 Engine.DebugLog("Los zombies ganaron esta vez...");
                 Engine.DebugLog("");
