@@ -7,6 +7,7 @@ public class Plant
 {
     private string name;
     private float ShotCooldown = 3.14f;
+    private float ShotDamage = 25f;
     public Transform Transform { get; set; }
     public TiledPos TiledPos { get; set; }
 
@@ -23,7 +24,7 @@ public class Plant
         hp = 100;
         shotTimer = ShotCooldown;
         textureHandler = new TextureHandler(this.Transform, Program.PLANT_IMG);
-        projectile = new Projectile(Transform.Position);
+        projectile = new Projectile(Transform.Position,ShotDamage);
     }
 
     public void Update()

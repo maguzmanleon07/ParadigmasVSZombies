@@ -4,6 +4,7 @@ using System.Windows.Forms;
 public class Projectile
 {
     private string name;
+    private float ShotDamage;
     public Transform Transform { get; set; }
     public Vector2 Velocity;
     private float speed;
@@ -21,12 +22,13 @@ public class Projectile
     }
     public TextureHandler textureHandler { get; set; }
 
-    public Projectile(Vector2 position)
+    public Projectile(Vector2 position, float shotDamage)
     {
         Transform = new Transform();
         Velocity = new Vector2(0, 0);
         Transform.Position = position;
         Transform.Size = Program.PROJCTL_SIZE;
+        ShotDamage = shotDamage;
         speed = 300;
         enabled = true;
         textureHandler = new TextureHandler(this.Transform, Program.PROJCTL_IMG);
@@ -34,17 +36,26 @@ public class Projectile
     public void Update()
     {
         if(enabled)
-        { 
-            Velocity = new Vector2(Speed * 1, 0);
-
-            Transform.Position.x += Velocity.x * Program.deltaTime;
-            //improve this check for moving out of bounds later (using manual value of SCREEN WIDTH right now)
-            if (Transform.Position.x > Program.SCREEN_WIDTH)
+        {
+            Zombie zombie = Program.zombieManager.CollidingWithAny(Transform);
+            if (zombie == null)
             {
+                Velocity = new Vector2(Speed * 1, 0);
+
+                Transform.Position.x += Velocity.x * Program.deltaTime;
+                //improve this check for moving out of bounds later (using manual value of SCREEN WIDTH right now)
+                if (Transform.Position.x > Program.SCREEN_WIDTH)
+                {
+                    enabled = false;
+                }
+
+                textureHandler.Update(Transform);
+            }
+            else
+            {
+                zombie.ZombieTakeDamage(ShotDamage);
                 enabled = false;
             }
-
-            textureHandler.Update(Transform);
         }
     }
     public void Render()

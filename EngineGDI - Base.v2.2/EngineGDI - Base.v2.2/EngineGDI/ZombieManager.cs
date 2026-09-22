@@ -1,16 +1,20 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace EngineGDI
 {
     public class ZombieManager
     {
         public List<Zombie> EnemyList = new List<Zombie>();
+        TiledPos tileAlign = new TiledPos(0, 3);
+        int spawnDirection = 1;
 
         private float spawnTimer = 0f;
         private int zombiesCreated = 0;
 
         private const int MAX_ZOMBIES = 10;
         private const float SPAWN_TIME = 5f;
+        
 
         public void AddEnemy(Zombie enemy)
         {
@@ -21,11 +25,11 @@ namespace EngineGDI
             }
         }
 
-        public Zombie CollidingWithAny(Cursor character)
+        public Zombie CollidingWithAny(Transform otherCollider)
         {
             foreach (Zombie enemy in EnemyList)
             {
-                if (Collision.IsColliding(character.Transform, enemy.Transform))
+                if (Collision.IsColliding(otherCollider, enemy.Transform))
                     return enemy;
             }
 
@@ -69,8 +73,11 @@ namespace EngineGDI
 
         private void SpawnZombie()
         {
+            
             float spawnX = 1024 + 50;
-            float spawnY = 400;
+            float spawnY = tileAlign.TiledTransform().y;
+            if (!tileAlign.MoveTile(0, spawnDirection)) spawnDirection = spawnDirection * -1;
+
 
             Zombie zombie = new Zombie(
                 new Vector2(spawnX, spawnY)
