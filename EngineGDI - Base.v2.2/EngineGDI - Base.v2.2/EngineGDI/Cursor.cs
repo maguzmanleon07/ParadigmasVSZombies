@@ -11,7 +11,6 @@ public class Cursor
     public TiledPos TiledPos { get; set; }
     public Transform Transform { get; set; }
     public Vector2 Velocity;
-    private float hp;
     private float speed;
     private Plant newPlant;
     public float Speed
@@ -39,7 +38,6 @@ public class Cursor
         Transform.Position = TiledPos.TiledTransform();
         Transform.Size = Program.CURSOR_SIZE;
         speed = 300;
-        hp = 100;
         textureHandler = new TextureHandler(this.Transform, Program.CURSOR_IMG);
     }
     public void Update()
@@ -60,10 +58,7 @@ public class Cursor
                     Transform.Position = TiledPos.TiledTransform();
                     movementTimer = MovementCooldown;
                 }
-                else
-                {
-                    //implement error feedbacklater
-                }
+                
 
             }
             if (Engine.IsKeyDown(Keys.D) || Engine.IsKeyDown(Keys.Right))
@@ -73,10 +68,7 @@ public class Cursor
                     Transform.Position = TiledPos.TiledTransform();
                     movementTimer = MovementCooldown;
                 }
-                else
-                {
-                    //implement error feedbacklater
-                }
+                
             }
             if (Engine.IsKeyDown(Keys.W) || Engine.IsKeyDown(Keys.Up))
             {
@@ -85,10 +77,7 @@ public class Cursor
                     Transform.Position = TiledPos.TiledTransform();
                     movementTimer = MovementCooldown;
                 }
-                else
-                {
-                    //implement error feedbacklater
-                }
+               
             }
             if (Engine.IsKeyDown(Keys.S) || Engine.IsKeyDown(Keys.Down))
             {
@@ -97,10 +86,7 @@ public class Cursor
                     Transform.Position = TiledPos.TiledTransform();
                     movementTimer = MovementCooldown;
                 }
-                else
-                {
-                    //implement error feedbacklater
-                }
+                
             }
         }
 

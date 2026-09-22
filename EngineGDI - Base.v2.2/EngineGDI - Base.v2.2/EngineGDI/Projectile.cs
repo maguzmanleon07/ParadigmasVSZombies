@@ -43,7 +43,6 @@ public class Projectile
                 Velocity = new Vector2(Speed * 1, 0);
 
                 Transform.Position.x += Velocity.x * Program.deltaTime;
-                //improve this check for moving out of bounds later (using manual value of SCREEN WIDTH right now)
                 if (Transform.Position.x > Program.SCREEN_WIDTH)
                 {
                     enabled = false;

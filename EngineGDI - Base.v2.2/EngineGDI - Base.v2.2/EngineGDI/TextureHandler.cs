@@ -24,10 +24,9 @@ public class TextureHandler
         Width = transform.Size.x / imgWidth;
         Height = transform.Size.y / imgHeight;
         //transform contiene la posicion al centro del objeto
-        //Pivot es la posicion en la esquina usada para la funcion Draw()
+        //pivot es la posicion en la esquina usada para la funcion Draw()
         Pivot.x = transform.Position.x - transform.Size.x/2;
         Pivot.y = transform.Position.y - transform.Size.y/2;
-        //unused draw features
         Angle = 0;
         Offset = new Vector2(0,0);
     }

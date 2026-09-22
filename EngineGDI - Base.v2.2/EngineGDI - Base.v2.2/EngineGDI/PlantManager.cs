@@ -22,11 +22,15 @@ namespace EngineGDI
             }
         }
 
+
+        //Pregunta si esta libre
         public static bool CheckTile(TiledPos tile)
         {
             if (PlantMatrix[tile.r, tile.c] == null) return true;
             else return false;
         }
+
+        //Añade sino hay una planta plantada
         public static void AddPlant(Plant plant)
         {
             if (plant != null)
