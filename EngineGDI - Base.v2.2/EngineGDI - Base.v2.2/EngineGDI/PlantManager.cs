@@ -24,14 +24,14 @@ namespace EngineGDI
 
         public static bool CheckTile(TiledPos tile)
         {
-            if (PlantMatrix[tile.c, tile.r] == null) return true;
+            if (PlantMatrix[tile.r, tile.c] == null) return true;
             else return false;
         }
         public static void AddPlant(Plant plant)
         {
             if (plant != null)
             {
-                PlantMatrix[plant.TiledPos.c, plant.TiledPos.r] = plant;
+                PlantMatrix[plant.TiledPos.r, plant.TiledPos.c] = plant;
             }
         }
         public static void UpdateAll()
