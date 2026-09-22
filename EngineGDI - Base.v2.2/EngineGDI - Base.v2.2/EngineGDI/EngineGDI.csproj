@@ -50,6 +50,7 @@
     <Compile Include="Collision.cs" />
     <Compile Include="Cursor.cs" />
     <Compile Include="Engine.cs" />
+    <Compile Include="GameManager.cs" />
     <Compile Include="Plant.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Projectile.cs" />
@@ -59,6 +60,7 @@
     <Compile Include="Transform.cs" />
     <Compile Include="Vector2.cs" />
     <Compile Include="Zombie.cs" />
+    <Compile Include="PlantManager.cs" />
     <Compile Include="ZombieManager.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -84,6 +86,9 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Sonido\debugA.mp3" />
+    <Content Include="Sonido\debugB.mp3" />
+    <Content Include="Sonido\debugC.mp3" />
     <Content Include="Texturas\DONOTDELETE.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

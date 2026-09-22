@@ -37,7 +37,7 @@ public class Projectile
         Velocity = new Vector2(0, 0);
         Velocity.x = Speed * 1;
         // la velocidad solo se aplica si el jugador no esta collisionando con ningun zombie
-        if (Program.zombieManager.CollidingWithAny(Program.cursor) == null)
+        if (Program.zombieManager.CollidingWithAny(GameManager.cursor) == null)
         {
             //contact zombie and then destroy self
             //THIS PROJECTILE SHOULD PHASE THROUGH OBJECTS

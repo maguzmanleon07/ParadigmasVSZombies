@@ -1,4 +1,5 @@
 ﻿using EngineGDI;
+using System;
 using System.Windows.Forms;
 
 public class Cursor
@@ -12,6 +13,7 @@ public class Cursor
     public Vector2 Velocity;
     private float hp;
     private float speed;
+    private Plant newPlant;
     public float Speed
     {
         get
@@ -102,7 +104,16 @@ public class Cursor
             }
         }
 
-        textureHandler.Update(Transform);
+        if (Engine.IsKeyDown(Keys.Space))
+        {
+            if (PlantManager.CheckTile(TiledPos))
+            {
+                newPlant = new Plant(TiledPos.c, TiledPos.r);
+                PlantManager.AddPlant(newPlant);
+            }
+        }
+
+            textureHandler.Update(Transform);
     }
     public void Render()
     {

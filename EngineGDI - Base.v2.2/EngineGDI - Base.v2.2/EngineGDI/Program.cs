@@ -20,7 +20,7 @@ namespace EngineGDI
         public static float lastFrameTime;
 
         public static bool showDebug = true;
-        public static string currentMsg = "Sin colisiones";
+        public static string currentMsg = "";
 
         // Variables de Estado y Menú (Declaradas una sola vez)
         public static GameState currentState = GameState.Menu;
@@ -36,8 +36,8 @@ namespace EngineGDI
         public static bool gameInProgress = false;  // hay una partida empezada (para "Jugar" desde el menú)
         public static float playTime = 0f;          // segundos jugados en la partida actual
 
-        static int SCREEN_WIDTH = 1024;
-        static int SCREEN_HEIGHT = 780;
+        public static int SCREEN_WIDTH = 1024;
+        public static int SCREEN_HEIGHT = 780;
 
         public static Vector2 ZOMBIE_SIZE = new Vector2(100, 200);
         public static Vector2 PLANT_SIZE = new Vector2(100, 100);
@@ -51,9 +51,10 @@ namespace EngineGDI
         public static string PROJCTL_IMG = "Texturas/DONOTDELETE.png";
         public static string PLANT_IMG = "Texturas/test.png";
 
-        public static Cursor cursor;
-        public static Board board;
-        public static Plant plant;
+        //public static string DEBUG_SFX_A = "Sonido/debugA.mp3";
+        //public static string DEBUG_SFX_B = "Sonido/debugB.mp3";
+        //public static string DEBUG_SFX_C = "Sonido/debugC.mp3";
+
         public static ZombieManager zombieManager = new ZombieManager();
 
         [STAThread]
@@ -64,7 +65,7 @@ namespace EngineGDI
             startTime = DateTime.Now;
             lastFrameTime = 0;
 
-            board = new Board(SCREEN_WIDTH, SCREEN_HEIGHT, BG1_IMG);
+            
             ResetGame();
 
             while (Engine.IsWindowOpen)
@@ -106,9 +107,8 @@ namespace EngineGDI
 
         static void ResetGame()
         {
-            cursor = new Cursor();
+            GameManager.cursor = new Cursor();
 
-            plant = new Plant(1, 1);
 
             zombieManager = new ZombieManager();
 
@@ -220,9 +220,8 @@ namespace EngineGDI
             {
                 playTime += deltaTime;
 
-                currentMsg = "Sin colisiones";
-                cursor.Update();
-                plant.Update();
+                GameManager.cursor.Update();
+                PlantManager.UpdateAll();
                 zombieManager.UpdateAll();
 
 
@@ -265,7 +264,7 @@ namespace EngineGDI
 
             if (currentState == GameState.Menu)
             {
-                board.Render();
+                GameManager.board.Render();
                 Engine.DebugLog("=== MENU PRINCIPAL ===");
                 Engine.DebugLog(selectedMenuIndex == 0 ? "> [ JUGAR ]" : "  Jugar");
                 Engine.DebugLog(selectedMenuIndex == 1 ? "> [ OPCIONES ]" : "  Opciones");
@@ -274,7 +273,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Options)
             {
-                board.Render();
+                GameManager.board.Render();
                 Engine.DebugLog("=== MENU OPCIONES ===");
                 Engine.DebugLog($"Brillo actual: {(int)(brightness * 100)}%");
                 Engine.DebugLog("Usa A/D o Flechas Izq/Der para ajustar el brillo.");
@@ -282,9 +281,9 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Playing)
             {
-                board.Render();
-                plant.Render();
-                cursor.Render();
+                GameManager.board.Render();
+                PlantManager.RenderAll();
+                GameManager.cursor.Render();
                 zombieManager.RenderAll();
 
                 if (showDebug)
@@ -295,7 +294,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Victory)
             {
-                board.Render();
+                GameManager.board.Render();
                 Engine.DebugLog("=== ¡VICTORIA! ===");
                 Engine.DebugLog("¡Ganaste la partida!");
                 Engine.DebugLog("");
@@ -303,7 +302,7 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Defeat)
             {
-                board.Render();
+                GameManager.board.Render();
                 Engine.DebugLog("=== DERROTA ===");
                 Engine.DebugLog("Los zombies ganaron esta vez...");
                 Engine.DebugLog("");

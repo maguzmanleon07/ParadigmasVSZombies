@@ -9,7 +9,7 @@ public class Plant
     public Transform Transform { get; set; }
     public TiledPos TiledPos { get; set; }
 
-    private float hp;
+    private float hp = 0;
     public TextureHandler textureHandler { get; set; }
     public Plant(int column, int row)
     {
