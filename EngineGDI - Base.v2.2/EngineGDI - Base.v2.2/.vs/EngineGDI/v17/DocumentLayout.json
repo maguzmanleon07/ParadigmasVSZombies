@@ -3,7 +3,7 @@
   "WorkspaceRootPath": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\plantmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\usuario\\documents\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\plantmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\plantmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -19,7 +19,7 @@
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\zombie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\usuario\\documents\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -75,8 +75,7 @@
               "ViewState": "AgIAADoAAAAAAAAAAIAwwGsAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-11T22:19:29.333Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
@@ -124,7 +123,7 @@
               "RelativeDocumentMoniker": "EngineGDI\\PlantManager.cs",
               "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\PlantManager.cs",
               "RelativeToolTip": "EngineGDI\\PlantManager.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-22T18:37:30.193Z",
               "EditorCaption": ""
@@ -139,8 +138,7 @@
               "RelativeToolTip": "EngineGDI\\Plant.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAkwB4AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-22T18:13:04.814Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-22T18:13:04.814Z"
             },
             {
               "$type": "Document",
@@ -152,8 +150,7 @@
               "RelativeToolTip": "EngineGDI\\Projectile.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-22T18:35:11.53Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-22T18:35:11.53Z"
             },
             {
               "$type": "Document",
@@ -189,8 +186,7 @@
               "RelativeToolTip": "EngineGDI\\Zombie.cs",
               "ViewState": "AgIAACgAAAAAAAAAAAAcwDMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-01T23:32:12.502Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-09-01T23:32:12.502Z"
             },
             {
               "$type": "Document",

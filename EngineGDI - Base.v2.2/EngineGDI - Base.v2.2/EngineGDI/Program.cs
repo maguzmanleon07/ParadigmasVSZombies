@@ -51,6 +51,9 @@ namespace EngineGDI
         public static string PROJCTL_IMG = "Texturas/projectile.png";
         public static string PLANT_IMG = "Texturas/test.png";
 
+        // Pantallas de menú / victoria / derrota (imágenes en Texturas/UI)
+        public static string UI_DIR = "Texturas/UI/";
+
         //public static string DEBUG_SFX_A = "Sonido/debugA.mp3";
         //public static string DEBUG_SFX_B = "Sonido/debugB.mp3";
         //public static string DEBUG_SFX_C = "Sonido/debugC.mp3";
@@ -263,12 +266,7 @@ namespace EngineGDI
 
             if (currentState == GameState.Menu)
             {
-                //GameManager.board.Render();
-                Engine.DebugLog("=== MENU PRINCIPAL ===");
-                Engine.DebugLog(selectedMenuIndex == 0 ? "> [ JUGAR ]" : "  Jugar");
-                Engine.DebugLog(selectedMenuIndex == 1 ? "> [ OPCIONES ]" : "  Opciones");
-                Engine.DebugLog(selectedMenuIndex == 2 ? "> [ SALIR ]" : "  Salir");
-                Engine.DebugLog("Usa W/S o Flechas para navegar, ENTER para seleccionar.");
+                Engine.Draw(UI_DIR + "menu_" + selectedMenuIndex + ".png", 0, 0);
             }
             else if (currentState == GameState.Options)
             {
@@ -293,32 +291,21 @@ namespace EngineGDI
             }
             else if (currentState == GameState.Victory)
             {
-                //GameManager.board.Render();
-                Engine.DebugLog("=== ¡VICTORIA! ===");
-                Engine.DebugLog("¡Ganaste la partida!");
-                Engine.DebugLog("");
-                RenderResultOptions();
+                RenderResultScreen("victoria");
             }
             else if (currentState == GameState.Defeat)
             {
-                //GameManager.board.Render();
-                Engine.DebugLog("=== DERROTA ===");
-                Engine.DebugLog("Los zombies ganaron esta vez...");
-                Engine.DebugLog("");
-                RenderResultOptions();
+                RenderResultScreen("derrota");
             }
         }
 
-        static void RenderResultOptions()
+        static void RenderResultScreen(string name)
         {
-
+            // Durante el retraso inicial se muestra la pantalla sin botones
             if (resultTimer < RESULT_INPUT_DELAY)
-                return;
-
-            Engine.DebugLog(selectedResultIndex == 0 ? "> [ JUGAR DE NUEVO ]" : "  Jugar de nuevo");
-            Engine.DebugLog(selectedResultIndex == 1 ? "> [ MENU PRINCIPAL ]" : "  Menú principal");
-            Engine.DebugLog(selectedResultIndex == 2 ? "> [ SALIR ]" : "  Salir");
-            Engine.DebugLog("Usa W/S o Flechas para navegar, ENTER para seleccionar.");
+                Engine.Draw(UI_DIR + name + ".png", 0, 0);
+            else
+                Engine.Draw(UI_DIR + name + "_" + selectedResultIndex + ".png", 0, 0);
         }
     }
 }
