@@ -50,8 +50,6 @@ namespace EngineGDI
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
         public static string PROJCTL_IMG = "Texturas/projectile.png";
         public static string PLANT_IMG = "Texturas/test.png";
-
-        // Pantallas de menú / victoria / derrota (imágenes en Texturas/UI)
         public static string UI_DIR = "Texturas/UI/";
 
         //public static string DEBUG_SFX_A = "Sonido/debugA.mp3";
@@ -79,7 +77,6 @@ namespace EngineGDI
                 deltaTime = currentTime - lastFrameTime;
                 lastFrameTime = currentTime;
 
-                // Limpiar la pantalla ANTES de dibujar
                 int r = (int)(0 * brightness);
                 int g = (int)(0 * brightness);
                 int b = (int)(0 * brightness);
