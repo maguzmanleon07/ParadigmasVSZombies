@@ -4,10 +4,10 @@ using System.Windows.Forms;
 public class Projectile
 {
     private string name;
-
     public Transform Transform { get; set; }
     public Vector2 Velocity;
     private float speed;
+    public bool enabled;
     public float Speed
     {
         get
@@ -26,29 +26,30 @@ public class Projectile
         Transform = new Transform();
         Velocity = new Vector2(0, 0);
         Transform.Position = position;
-        // cambia esto
-        Transform.Size = Program.CURSOR_SIZE;
+        Transform.Size = Program.PROJCTL_SIZE;
         speed = 300;
-        // cambia textura
-        textureHandler = new TextureHandler(this.Transform, Program.CURSOR_IMG);
+        enabled = true;
+        textureHandler = new TextureHandler(this.Transform, Program.PROJCTL_IMG);
     }
     public void Update()
     {
-        Velocity = new Vector2(0, 0);
-        Velocity.x = Speed * 1;
-        // la velocidad solo se aplica si el jugador no esta collisionando con ningun zombie
-        if (Program.zombieManager.CollidingWithAny(GameManager.cursor) == null)
-        {
-            //contact zombie and then destroy self
-            //THIS PROJECTILE SHOULD PHASE THROUGH OBJECTS
-        }
-        //improve this check for moving out of bounds later (using manual value of SCREEN WIDTH right now)
-        if (Transform.Position.x > 1024)
+        if(enabled)
+        { 
+            Velocity = new Vector2(Speed * 1, 0);
 
-        textureHandler.Update(Transform);
+            Transform.Position.x += Velocity.x * Program.deltaTime;
+            //improve this check for moving out of bounds later (using manual value of SCREEN WIDTH right now)
+            if (Transform.Position.x > Program.SCREEN_WIDTH)
+            {
+                enabled = false;
+            }
+
+            textureHandler.Update(Transform);
+        }
     }
     public void Render()
     {
+        if(enabled)
         textureHandler.Draw();
     }
 }

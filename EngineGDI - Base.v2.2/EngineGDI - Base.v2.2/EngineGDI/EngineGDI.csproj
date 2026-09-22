@@ -96,6 +96,9 @@
     <Content Include="Texturas\lawn.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Texturas\projectile.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Texturas\test.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

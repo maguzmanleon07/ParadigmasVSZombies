@@ -48,7 +48,7 @@ namespace EngineGDI
         public static string CURSOR_IMG = "Texturas/DONOTDELETE.png";
         public static string BG1_IMG = "Texturas/lawn.png";
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
-        public static string PROJCTL_IMG = "Texturas/DONOTDELETE.png";
+        public static string PROJCTL_IMG = "Texturas/projectile.png";
         public static string PLANT_IMG = "Texturas/test.png";
 
         //public static string DEBUG_SFX_A = "Sonido/debugA.mp3";
