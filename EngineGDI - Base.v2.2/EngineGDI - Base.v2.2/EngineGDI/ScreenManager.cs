@@ -1,5 +1,5 @@
 ﻿using System;
-
+using System.Collections.Generic;
 
 namespace EngineGDI
 {
@@ -17,10 +17,13 @@ namespace EngineGDI
         private static readonly ScreenManager instance = new ScreenManager();
 
         private static GameState currentState = GameState.Menu;
-        public static GameState GameState { get { return currentState; } }
+        public GameState GameState { get { return currentState; } }
+
+        private int test = 5;
+        public int Test { get { return test; } }
 
         private static List<ScreenObject> screens = new List<ScreenObject>();
-        public static ScreenObject ActiveScreen get return screens[(int) currentState];
+        public ScreenObject ActiveScreen { get { return screens[(int)currentState]; } }
 
         public static ScreenManager Instance
         {

@@ -118,7 +118,7 @@ namespace EngineGDI
         static void Update()
         {
             InputManager.ReceiveInputs();
-            ScreenManager.ActiveScreen.Update();
+            ScreenManager.Instance.ActiveScreen.Update();
             /*
             else if (currentState == GameState.Playing)
             {
