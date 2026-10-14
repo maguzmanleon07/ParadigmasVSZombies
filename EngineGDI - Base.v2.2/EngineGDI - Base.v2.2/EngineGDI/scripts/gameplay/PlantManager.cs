@@ -6,7 +6,7 @@ namespace EngineGDI
     {
         private static readonly PlantManager instance = new PlantManager();
 
-        public static Plant[,] PlantMatrix = {
+        public static PlantObject[,] PlantMatrix = {
             {null,null,null,null,null,null,null,null,null},
             {null,null,null,null,null,null,null,null,null},
             {null,null,null,null,null,null,null,null,null},
@@ -31,7 +31,7 @@ namespace EngineGDI
         }
 
         //Añade sino hay una planta plantada
-        public static void AddPlant(Plant plant)
+        public static void AddPlant(PlantObject plant)
         {
             if (plant != null)
             {
@@ -40,7 +40,7 @@ namespace EngineGDI
         }
         public static void UpdateAll()
         {
-            foreach (Plant plant in PlantMatrix)
+            foreach (PlantObject plant in PlantMatrix)
                 if (plant != null)
                 {
                     plant.Update();
@@ -48,7 +48,7 @@ namespace EngineGDI
         }
         public static void RenderAll()
         {
-            foreach (Plant plant in PlantMatrix)
+            foreach (PlantObject plant in PlantMatrix)
                 if(plant != null)
                 {
                     plant.Render();

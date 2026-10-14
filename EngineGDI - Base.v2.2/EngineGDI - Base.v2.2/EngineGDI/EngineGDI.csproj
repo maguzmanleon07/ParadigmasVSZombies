@@ -46,22 +46,31 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Board.cs" />
-    <Compile Include="Collision.cs" />
-    <Compile Include="Cursor.cs" />
-    <Compile Include="Engine.cs" />
-    <Compile Include="GameManager.cs" />
-    <Compile Include="Plant.cs" />
-    <Compile Include="Program.cs" />
-    <Compile Include="Projectile.cs" />
+    <Compile Include="scripts\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="TextureHandler.cs" />
-    <Compile Include="TiledPos.cs" />
-    <Compile Include="Transform.cs" />
-    <Compile Include="Vector2.cs" />
-    <Compile Include="Zombie.cs" />
-    <Compile Include="PlantManager.cs" />
-    <Compile Include="ZombieManager.cs" />
+    <Compile Include="scripts\Engine.cs" />
+    <Compile Include="scripts\gameplay\Board.cs" />
+    <Compile Include="scripts\gameplay\Collision.cs" />
+    <Compile Include="scripts\gameplay\Cursor.cs" />
+    <Compile Include="scripts\gameplay\GameManager.cs" />
+    <Compile Include="scripts\gameplay\GameObject.cs" />
+    <Compile Include="scripts\gameplay\PlantManager.cs" />
+    <Compile Include="scripts\gameplay\PlantObject.cs" />
+    <Compile Include="scripts\gameplay\Projectile.cs" />
+    <Compile Include="scripts\gameplay\TiledPos.cs" />
+    <Compile Include="scripts\gameplay\Transform.cs" />
+    <Compile Include="scripts\gameplay\Vector2.cs" />
+    <Compile Include="scripts\gameplay\Zombie.cs" />
+    <Compile Include="scripts\gameplay\ZombieManager.cs" />
+    <Compile Include="scripts\InputManager.cs" />
+    <Compile Include="scripts\screens\DefeatScreen.cs" />
+    <Compile Include="scripts\screens\GameScreen.cs" />
+    <Compile Include="scripts\screens\OptionScreen.cs" />
+    <Compile Include="scripts\screens\ScreenManager.cs" />
+    <Compile Include="scripts\screens\ScreenObject.cs" />
+    <Compile Include="scripts\screens\TitleScreen.cs" />
+    <Compile Include="scripts\screens\VictoryScreen.cs" />
+    <Compile Include="scripts\TextureHandler.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

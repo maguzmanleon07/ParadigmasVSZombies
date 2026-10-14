@@ -205,3 +205,16 @@ C:\Users\Usuario\Documents\GITHUB\ParadigmasVSZombies\EngineGDI - Base.v2.2\Engi
 C:\Users\Usuario\Documents\GITHUB\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_0.png
 C:\Users\Usuario\Documents\GITHUB\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_1.png
 C:\Users\Usuario\Documents\GITHUB\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_2.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\cursor.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\projectile.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\derrota.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\derrota_0.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\derrota_1.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\derrota_2.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\menu_0.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\menu_1.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\menu_2.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_0.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_1.png
+C:\Users\alu865\Documents\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_2.png

@@ -1,18 +1,12 @@
 ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Linq.Expressions;
 using System.Windows.Forms;
 
 namespace EngineGDI
 {
-    public enum GameState
-    {
-        Menu,
-        Options,
-        Playing,
-        Victory,
-        Defeat
-    }
-
     static class Program
     {
         public static float deltaTime;
@@ -22,12 +16,6 @@ namespace EngineGDI
         public static bool showDebug = true;
         public static string currentMsg = "";
 
-        // Variables de Estado y Menú (Declaradas una sola vez)
-        public static GameState currentState = GameState.Menu;
-        public static int selectedMenuIndex = 0; // 0: Jugar, 1: Opciones, 2: Salir
-        public static float brightness = 1.0f;     // Control de brillo
-
- 
         public static int selectedResultIndex = 0; 
         public static float resultTimer = 0f;    
         const float RESULT_INPUT_DELAY = 0.6f;  
@@ -67,7 +55,8 @@ namespace EngineGDI
             lastFrameTime = 0;
 
             
-            ResetGame();
+
+            //ResetGame();
 
             while (Engine.IsWindowOpen)
             {
@@ -76,16 +65,6 @@ namespace EngineGDI
                 float currentTime = (float)(DateTime.Now - startTime).TotalSeconds;
                 deltaTime = currentTime - lastFrameTime;
                 lastFrameTime = currentTime;
-
-                int r = (int)(0 * brightness);
-                int g = (int)(0 * brightness);
-                int b = (int)(0 * brightness);
-
-                Engine.Clear(Color.FromArgb(
-                    (int)Clamp(r, 0, 255),
-                    (int)Clamp(g, 0, 255),
-                    (int)Clamp(b, 0, 255)
-                ));
 
                 Update();
                 Render();
@@ -96,13 +75,6 @@ namespace EngineGDI
 
                 Engine.Window.Invalidate();
             }
-        }
-
-        public static float Clamp(float value, float min, float max)
-        {
-            if (value < min) return min;
-            if (value > max) return max;
-            return value;
         }
 
         static void ResetGame()
@@ -131,7 +103,7 @@ namespace EngineGDI
         {
             EndGame(GameState.Defeat);
         }
-
+        /*
         static void EndGame(GameState result)
         {
             if (currentState != GameState.Playing)
@@ -142,79 +114,12 @@ namespace EngineGDI
             resultTimer = 0f;
             currentState = result;
         }
-      
-        static void ConsumeKeys(params Keys[] keys)
-        {
-            foreach (Keys key in keys)
-                Engine.IsKeyPressed(key);
-        }
+      */
         static void Update()
         {
-            if (currentState == GameState.Victory || currentState == GameState.Defeat)
-            {
-                resultTimer += deltaTime;
-                if (resultTimer < RESULT_INPUT_DELAY)
-                {
-                    ConsumeKeys(Keys.Escape, Keys.Back, Keys.Enter, Keys.Space,
-                                Keys.W, Keys.S, Keys.Up, Keys.Down);
-                    return;
-                }
-            }
-
-           
-            bool escape = Engine.IsKeyPressed(Keys.Escape);
-            bool backspace = Engine.IsKeyPressed(Keys.Back);
-            if (escape || backspace)
-            {
-                if (currentState == GameState.Menu)
-                {
-                    if (escape)
-                        Application.Exit();
-                }
-                else
-                {
-                    currentState = GameState.Menu;
-                }
-                return;
-            }
-
-            if (currentState == GameState.Menu)
-            {
-                if (Engine.IsKeyPressed(Keys.Down) || Engine.IsKeyPressed(Keys.S))
-                {
-                    selectedMenuIndex = (selectedMenuIndex + 1) % 3;
-                }
-                if (Engine.IsKeyPressed(Keys.Up) || Engine.IsKeyPressed(Keys.W))
-                {
-                    selectedMenuIndex = (selectedMenuIndex - 1 + 3) % 3;
-                }
-
-                if (Engine.IsKeyPressed(Keys.Enter) || Engine.IsKeyPressed(Keys.Space))
-                {
-                    if (selectedMenuIndex == 0)
-                    {
-                        if (gameInProgress)
-                            currentState = GameState.Playing;
-                        else
-                            StartNewGame();
-                    }
-                    else if (selectedMenuIndex == 1)
-                        currentState = GameState.Options;
-                    else if (selectedMenuIndex == 2)
-                        Application.Exit();
-                }
-            }
-            else if (currentState == GameState.Options)
-            {
-                if (Engine.IsKeyPressed(Keys.Left) || Engine.IsKeyPressed(Keys.A))
-                {
-                    brightness = Math.Max(0.2f, brightness - 0.1f);
-                }
-                if (Engine.IsKeyPressed(Keys.Right) || Engine.IsKeyPressed(Keys.D))
-                {
-                    brightness = Math.Min(2.0f, brightness + 0.1f);
-                }
-            }
+            InputManager.ReceiveInputs();
+            ScreenManager.ActiveScreen.Update();
+            /*
             else if (currentState == GameState.Playing)
             {
                 playTime += deltaTime;
@@ -251,7 +156,7 @@ namespace EngineGDI
                     else if (selectedResultIndex == 2)
                         Application.Exit();
                 }
-            }
+            }*/
         }
 
         static void Render()
@@ -260,11 +165,8 @@ namespace EngineGDI
             {
                 Engine.ClearDebug();
             }
-
-            if (currentState == GameState.Menu)
-            {
-                Engine.Draw(UI_DIR + "menu_" + selectedMenuIndex + ".png", 0, 0);
-            }
+            screens[(int)currentState].Render();
+            /*
             else if (currentState == GameState.Options)
             {
                 //GameManager.board.Render();
@@ -294,6 +196,7 @@ namespace EngineGDI
             {
                 RenderResultScreen("derrota");
             }
+            */
         }
 
         static void RenderResultScreen(string name)
