@@ -55,7 +55,7 @@ namespace EngineGDI
 
                 if (enemy.Transform.Position.x <= 0)
                 {
-                    Program.Lose();
+                    //trigger loose
                     return;
                 }
 
@@ -67,7 +67,7 @@ namespace EngineGDI
 
             if (zombiesCreated >= MAX_ZOMBIES && EnemyList.Count == 0)
             {
-                Program.Win();
+                //trigger win
             }
         }
 

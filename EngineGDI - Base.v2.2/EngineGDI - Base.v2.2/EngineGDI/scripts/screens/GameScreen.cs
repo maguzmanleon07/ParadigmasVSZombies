@@ -5,50 +5,42 @@ namespace EngineGDI
 { 
     public class GameScreen : ScreenObject
     {
-        private int selectedMenuIndex = 0;
+        public static float playTime = 0f;
         public GameScreen()
         {
-            selectedMenuIndex = 0;
+            playTime = 0f;
         }
 
         public override void Update()
         {
-            if (InputManager.exitMenu)
-            {
-                Application.Exit();
-            }
-            if (InputManager.down)
-            {
-                selectedMenuIndex = (selectedMenuIndex + 1) % 3;
-            }
-            if (InputManager.up)
-            {
-                selectedMenuIndex = (selectedMenuIndex - 1 + 3) % 3;
-            }
+            playTime += Program.deltaTime;
 
-            if (InputManager.enter)
-            {
-                switch (selectedMenuIndex)
-                {
-                    case 0:
-                        //if (gameInProgress)
-                        //currentState = GameState.Playing;
-                        //else
-                        //StartNewGame();
-                        break;
-                    case 1:
-                        //currentState = GameState.Options;
-                        break;
-                    case 2:
-                        Application.Exit();
-                        break;
+            GameManager.cursor.Update();
+            PlantManager.UpdateAll();
+            //zombieManager.UpdateAll();
 
-                }
+
+            if (Program.showDebug)
+            {
+
+                if (Engine.IsKeyPressed(Keys.F1)) EndGame(true);
+                if (Engine.IsKeyPressed(Keys.F2)) EndGame(false);
             }
         }
         public override void Render()
         {
-            Engine.Draw(Program.UI_DIR + "menu_" + selectedMenuIndex + ".png", 0, 0);
+            GameManager.board.Render();
+        }
+
+        static void EndGame(bool wonGame)
+        {
+            /*if (currentState != GameState.Playing)
+                return;
+
+            gameInProgress = false;
+            selectedResultIndex = 0;
+            resultTimer = 0f;
+            currentState = result;*/
         }
     }
 }
