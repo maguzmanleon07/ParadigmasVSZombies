@@ -8,7 +8,7 @@ public class ScreenManager
     private static readonly ScreenManager instance = new ScreenManager();
 
     public ScreenIndex currentScreen;
-    static private List<ScreenObject> screenLists = new List<ScreenObject>();
+    static private List<ScreenObject> screenLists;
     public ScreenObject ActiveScreen
     {
         get { return screenLists[(int) currentScreen]; }
@@ -23,12 +23,15 @@ public class ScreenManager
     }
     private ScreenManager()
     {
-        screenLists.Add(new TitleScreen());     //0
+        screenLists = new List<ScreenObject>();
+
+        TitleScreen temp = new TitleScreen();
+        screenLists.Add(temp);     //0
         //screenLists.Add(new GameScreen());      //1
         //screenLists.Add(new OptionScreen());    //2
         //screenLists.Add(new VictoryScreen());   //3
         //screenLists.Add(new DefeatScreen());    //4
-        //currentScreen = 0;
+        currentScreen = 0;
     }
 
     static public void Reset(ScreenIndex index)
