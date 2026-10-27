@@ -30,6 +30,9 @@ namespace EngineGDI
         public override void Render()
         {
             GameManager.board.Render();
+            PlantManager.RenderAll();
+            GameManager.cursor.Render();
+
         }
 
         static void EndGame(bool wonGame)

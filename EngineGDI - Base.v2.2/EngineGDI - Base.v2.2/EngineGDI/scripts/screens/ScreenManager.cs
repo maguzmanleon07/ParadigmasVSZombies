@@ -7,7 +7,7 @@ public class ScreenManager
 {
     private static readonly ScreenManager instance = new ScreenManager();
 
-    public ScreenIndex currentScreen;
+    static private ScreenIndex currentScreen;
     static private List<ScreenObject> screenLists;
     public ScreenObject ActiveScreen
     {
@@ -24,10 +24,8 @@ public class ScreenManager
     private ScreenManager()
     {
         screenLists = new List<ScreenObject>();
-
-        TitleScreen temp = new TitleScreen();
-        screenLists.Add(temp);     //0
-        //screenLists.Add(new GameScreen());      //1
+        screenLists.Add(new TitleScreen());     //0
+        screenLists.Add(new GameScreen());      //1
         //screenLists.Add(new OptionScreen());    //2
         //screenLists.Add(new VictoryScreen());   //3
         //screenLists.Add(new DefeatScreen());    //4
@@ -54,6 +52,10 @@ public class ScreenManager
                 screenLists[(int)index] = new DefeatScreen();
                 break;
         }
+    }
+    static public void Switch(ScreenIndex index)
+    {
+        currentScreen = index;
     }
 }
 public enum ScreenIndex

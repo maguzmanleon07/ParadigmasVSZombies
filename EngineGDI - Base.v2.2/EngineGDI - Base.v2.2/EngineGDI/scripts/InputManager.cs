@@ -76,5 +76,11 @@ public class InputManager
                 right = true;
                 break;
             }
+        foreach (var key in enterKeys)
+            if (Engine.IsKeyPressed(key))
+            {
+                enter = true;
+                break;
+            }
     }
 }

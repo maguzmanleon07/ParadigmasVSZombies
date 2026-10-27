@@ -31,10 +31,8 @@ namespace EngineGDI
                 switch (selectedMenuIndex)
                 {
                     case 0:
-                        //if (gameInProgress)
-                        //currentState = GameState.Playing;
-                        //else
-                        //StartNewGame();
+                        ScreenManager.Reset(ScreenIndex.Game);
+                        ScreenManager.Switch(ScreenIndex.Game);
                         break;
                     case 1:
                         //currentState = GameState.Options;
