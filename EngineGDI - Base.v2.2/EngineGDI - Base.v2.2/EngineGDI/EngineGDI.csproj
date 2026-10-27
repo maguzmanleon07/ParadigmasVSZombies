@@ -104,7 +104,9 @@
     <Content Include="Texturas\DONOTDELETE.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Texturas\ALSONOTDELETE.png" />
+    <Content Include="Texturas\ALSONOTDELETE.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Texturas\lawn.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

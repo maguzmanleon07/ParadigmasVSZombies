@@ -14,6 +14,10 @@ namespace EngineGDI
         public override void Update()
         {
             playTime += Program.deltaTime;
+            if (InputManager.exitMenu)
+            {
+                ScreenManager.Switch(ScreenIndex.Title);
+            }
 
             GameManager.cursor.Update();
             PlantManager.UpdateAll();

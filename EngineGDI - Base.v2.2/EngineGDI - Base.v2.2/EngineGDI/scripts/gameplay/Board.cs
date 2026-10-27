@@ -13,8 +13,8 @@ namespace EngineGDI
         public Board(float width, float height, string path)
         {
             Transform = new Transform();
-            Transform.Position = new Vector2( width/2, height / 2);
-            Transform.Size = new Vector2(width, height);
+            Transform.Position = new Vector2(Program.SCREEN_WIDTH / 2, Program.SCREEN_HEIGHT / 2);
+            Transform.Size = new Vector2(Program.SCREEN_WIDTH, Program.SCREEN_HEIGHT);
             textureHandler = new TextureHandler(this.Transform,path);
         }
         public void Update()

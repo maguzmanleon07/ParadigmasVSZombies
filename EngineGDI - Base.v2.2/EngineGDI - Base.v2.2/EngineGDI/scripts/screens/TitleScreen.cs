@@ -35,7 +35,8 @@ namespace EngineGDI
                         ScreenManager.Switch(ScreenIndex.Game);
                         break;
                     case 1:
-                        //currentState = GameState.Options;
+                        ScreenManager.Reset(ScreenIndex.Option);
+                        ScreenManager.Switch(ScreenIndex.Option);
                         break;
                     case 2:
                         Application.Exit();
@@ -46,7 +47,8 @@ namespace EngineGDI
         }
         public override void Render()
         {
-            Engine.Draw(Program.UI_DIR + "menu_" + selectedMenuIndex + ".png", 0, 0);
+            textureHandler.Texture = "Texturas/ALSONOTDELETE.png";
+            DrawMainBG();
         }
     }
 }
