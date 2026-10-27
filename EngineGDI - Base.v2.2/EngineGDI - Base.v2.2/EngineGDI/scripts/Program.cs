@@ -30,7 +30,7 @@ namespace EngineGDI
         public static Vector2 CURSOR_START_POS = new Vector2(100, 100);
 
         public static string CURSOR_IMG = "Texturas/cursor.png";
-        public static string BG1_IMG = "Texturas/ALSONOTDELETE.png";
+        public static string BG1_IMG = "Texturas/lawn.png";
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
         public static string PROJCTL_IMG = "Texturas/projectile.png";
         public static string PLANT_IMG = "Texturas/test.png";

@@ -1,5 +1,6 @@
 ﻿using EngineGDI;
 using System;
+using System.IO;
 using System.Windows.Forms;
 namespace EngineGDI
 { 
@@ -9,6 +10,7 @@ namespace EngineGDI
         public TitleScreen()
         {
             selectedMenuIndex = 0;
+            
         }
 
         public override void Update()
@@ -47,7 +49,7 @@ namespace EngineGDI
         }
         public override void Render()
         {
-            textureHandler.Texture = "Texturas/ALSONOTDELETE.png";
+            textureHandler.Texture = "Texturas/lawn.png";
             DrawMainBG();
         }
     }
