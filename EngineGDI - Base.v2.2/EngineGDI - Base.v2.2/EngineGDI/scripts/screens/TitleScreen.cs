@@ -49,7 +49,7 @@ namespace EngineGDI
         }
         public override void Render()
         {
-            textureHandler.Texture = "Texturas/lawn.png";
+            textureHandler.Texture = Program.UI_DIR + "menu_" + selectedMenuIndex + ".png";
             DrawMainBG();
         }
     }
