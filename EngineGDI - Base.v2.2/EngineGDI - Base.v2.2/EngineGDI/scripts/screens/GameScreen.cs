@@ -17,7 +17,7 @@ namespace EngineGDI
 
             GameManager.cursor.Update();
             PlantManager.UpdateAll();
-            //zombieManager.UpdateAll();
+            ZombieManager.UpdateAll();
 
 
             if (Program.showDebug)
@@ -32,7 +32,7 @@ namespace EngineGDI
             GameManager.board.Render();
             PlantManager.RenderAll();
             GameManager.cursor.Render();
-
+            ZombieManager.RenderAll();
         }
 
         static void EndGame(bool wonGame)

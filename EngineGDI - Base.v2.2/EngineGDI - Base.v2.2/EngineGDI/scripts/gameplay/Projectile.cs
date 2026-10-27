@@ -37,7 +37,7 @@ namespace EngineGDI
         {
             if (enabled)
             {
-                Zombie zombie = Program.zombieManager.CollidingWithAny(Transform);
+                Zombie zombie = ZombieManager.CollidingWithAny(Transform);
                 if (zombie == null)
                 {
                     Velocity = new Vector2(Speed * 1, 0);

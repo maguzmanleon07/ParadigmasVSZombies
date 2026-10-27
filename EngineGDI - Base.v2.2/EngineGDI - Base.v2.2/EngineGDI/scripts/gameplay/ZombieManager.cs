@@ -5,18 +5,29 @@ namespace EngineGDI
 {
     public class ZombieManager
     {
-        public List<Zombie> EnemyList = new List<Zombie>();
-        TiledPos tileAlign = new TiledPos(0, 3);
-        int spawnDirection = 1;
+        private static readonly ZombieManager instance = new ZombieManager();
 
-        private float spawnTimer = 0f;
-        private int zombiesCreated = 0;
+        public static List<Zombie> EnemyList = new List<Zombie>();
+        private static TiledPos tileAlign = new TiledPos(0, 3);
+        private static int spawnDirection = 1;
 
+        private static float spawnTimer = 0f;
+        private static int zombiesCreated = 0;
+
+        //const in a random file??/??
         private const int MAX_ZOMBIES = 10;
         private const float SPAWN_TIME = 5f;
-        
+        //put these in a config later
 
-        public void AddEnemy(Zombie enemy)
+        public static ZombieManager Instance
+        {
+            get
+            {
+                return instance;
+            }
+        }
+        
+        public static void AddEnemy(Zombie enemy)
         {
             if (enemy != null)
             {
@@ -25,7 +36,7 @@ namespace EngineGDI
             }
         }
 
-        public Zombie CollidingWithAny(Transform otherCollider)
+        public static Zombie CollidingWithAny(Transform otherCollider)
         {
             foreach (Zombie enemy in EnemyList)
             {
@@ -36,7 +47,7 @@ namespace EngineGDI
             return null;
         }
 
-        public void UpdateAll()
+        public static void UpdateAll()
         {
             spawnTimer += Program.deltaTime;
        
@@ -71,7 +82,7 @@ namespace EngineGDI
             }
         }
 
-        private void SpawnZombie()
+        private static void SpawnZombie()
         {
             
             float spawnX = 1024 + 50;
@@ -86,7 +97,7 @@ namespace EngineGDI
             AddEnemy(zombie);
         }
 
-        public void RenderAll()
+        public static void RenderAll()
         {
             foreach (Zombie enemy in EnemyList)
                 enemy.Render();
