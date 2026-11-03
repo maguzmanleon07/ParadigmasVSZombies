@@ -49,7 +49,6 @@
     <Compile Include="scripts\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="scripts\Engine.cs" />
-    <Compile Include="scripts\gameplay\Board.cs" />
     <Compile Include="scripts\gameplay\Collision.cs" />
     <Compile Include="scripts\gameplay\Cursor.cs" />
     <Compile Include="scripts\gameplay\GameManager.cs" />

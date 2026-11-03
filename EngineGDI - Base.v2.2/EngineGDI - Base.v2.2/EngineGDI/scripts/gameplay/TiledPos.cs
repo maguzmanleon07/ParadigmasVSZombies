@@ -15,8 +15,8 @@ namespace EngineGDI
         }
         public Vector2 TiledTransform()
         {
-            float columnWidth = GameManager.board.Transform.Size.x / columnMax;
-            float rowHeight = GameManager.board.Transform.Size.y / rowMax;
+            float columnWidth = Program.SCREEN_WIDTH / columnMax;
+            float rowHeight = Program.SCREEN_HEIGHT / rowMax;
             Vector2 newPosition = new Vector2 (
                 columnWidth / 2 + this.c * columnWidth, 
                 rowHeight / 2 + this.r * rowHeight);
