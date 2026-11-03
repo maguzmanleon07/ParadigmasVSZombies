@@ -49,7 +49,7 @@ namespace EngineGDI
         }
         public override void Render()
         {
-            textureHandler.Texture = Program.UI_DIR + "menu_" + selectedMenuIndex + ".png";
+            textureHandler.UpdateTexture(Program.UI_DIR + "menu_" + selectedMenuIndex + ".png", this.Transform);
             DrawMainBG();
         }
     }

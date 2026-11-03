@@ -33,6 +33,8 @@ namespace EngineGDI
         }
         public override void Render()
         {
+            textureHandler.UpdateTexture(Program.BG1_IMG, this.Transform);
+            DrawMainBG();
             GameManager.board.Render();
             PlantManager.RenderAll();
             GameManager.cursor.Render();

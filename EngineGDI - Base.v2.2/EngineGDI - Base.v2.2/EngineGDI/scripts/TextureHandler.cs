@@ -30,13 +30,21 @@ public class TextureHandler
         Angle = 0;
         Offset = new Vector2(0,0);
     }
-    public void Update(Transform transform)
+    public void UpdateDimensions(Transform transform)
     {
         Width = transform.Size.x / imgWidth;
         Height = transform.Size.y / imgHeight;
         Pivot.x = transform.Position.x - transform.Size.x / 2;
         Pivot.y = transform.Position.y - transform.Size.y / 2;
     }
+    public void UpdateTexture(string path, Transform transform)
+    {
+        Texture = path;
+        imgWidth = Image.FromFile(Texture).Width;
+        imgHeight = Image.FromFile(Texture).Height;
+        UpdateDimensions(transform);
+    }
+
     public void Draw()
     {
         Engine.Draw(Texture, Pivot.x, Pivot.y, Width, Height, Angle, Offset.x, Offset.y);

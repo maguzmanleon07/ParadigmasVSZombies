@@ -48,7 +48,7 @@ namespace EngineGDI
                         enabled = false;
                     }
 
-                    textureHandler.Update(Transform);
+                    textureHandler.UpdateDimensions(Transform);
                 }
                 else
                 {

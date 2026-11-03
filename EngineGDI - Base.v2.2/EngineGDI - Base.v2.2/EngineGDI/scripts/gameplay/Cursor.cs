@@ -101,7 +101,7 @@ namespace EngineGDI
                 }
             }
 
-            textureHandler.Update(Transform);
+            textureHandler.UpdateDimensions(Transform);
         }
         public void Render()
         {

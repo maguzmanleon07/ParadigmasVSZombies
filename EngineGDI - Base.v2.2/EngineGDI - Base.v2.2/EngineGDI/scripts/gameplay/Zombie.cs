@@ -56,7 +56,7 @@ namespace EngineGDI
 
             Transform.Position = position;
 
-            textureHandler.Update(Transform);
+            textureHandler.UpdateDimensions(Transform);
         }
         public override void Render()
         {
