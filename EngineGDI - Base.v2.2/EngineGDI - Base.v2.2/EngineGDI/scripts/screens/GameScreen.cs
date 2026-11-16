@@ -42,13 +42,7 @@ namespace EngineGDI
 
         static void EndGame(bool wonGame)
         {
-            /*if (currentState != GameState.Playing)
-                return;
-
-            gameInProgress = false;
-            selectedResultIndex = 0;
-            resultTimer = 0f;
-            currentState = result;*/
+            
         }
     }
 }

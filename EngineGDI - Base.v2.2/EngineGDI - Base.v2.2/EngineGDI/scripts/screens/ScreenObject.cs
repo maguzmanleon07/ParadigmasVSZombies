@@ -20,7 +20,7 @@ namespace EngineGDI
 
 		private protected void DrawMainBG()
 		{
-            if(textureHandler.Texture != "Texturas/DONOTDELETE.png")  textureHandler.Draw();
+            if(textureHandler.texture != "Texturas/DONOTDELETE.png")  textureHandler.Draw();
         }
 	}
 }

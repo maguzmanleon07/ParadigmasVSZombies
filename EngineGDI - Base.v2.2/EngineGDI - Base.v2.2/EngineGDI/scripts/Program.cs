@@ -18,7 +18,6 @@ namespace EngineGDI
 
         public static int selectedResultIndex = 0;
         public static float resultTimer = 0f;
-        const float RESULT_INPUT_DELAY = 0.6f;
 
         public static int SCREEN_WIDTH = 1024;
         public static int SCREEN_HEIGHT = 780;
@@ -36,9 +35,9 @@ namespace EngineGDI
         public static string PLANT_IMG = "Texturas/test.png";
         public static string UI_DIR = "Texturas/UI/";
 
-        //public static string DEBUG_SFX_A = "Sonido/debugA.mp3";
-        //public static string DEBUG_SFX_B = "Sonido/debugB.mp3";
-        //public static string DEBUG_SFX_C = "Sonido/debugC.mp3";
+        public static string DEBUG_SFX_A = "Sonido/debugA.mp3";
+        public static string DEBUG_SFX_B = "Sonido/debugB.mp3";
+        public static string DEBUG_SFX_C = "Sonido/debugC.mp3";
 
         public static ZombieManager zombieManager = new ZombieManager();
 
@@ -46,6 +45,7 @@ namespace EngineGDI
         static void Main()
         {
             Engine.Initialize("PvZ", SCREEN_WIDTH, SCREEN_HEIGHT, false);
+            Console.WriteLine("Game Booting");
 
             startTime = DateTime.Now;
             lastFrameTime = 0;

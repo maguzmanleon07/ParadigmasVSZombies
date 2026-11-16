@@ -5,14 +5,16 @@ using System.Security.Cryptography.X509Certificates;
 
 public class TextureHandler
 {
-    private float imgWidth;
-    private float imgHeight;
+    protected float imgWidth;
+    protected float imgHeight;
     public Vector2 Pivot;
     public Vector2 Offset;
     public float Width { get; set; }
     public float Height { get; set; }
     public float Angle  { get; set; }
-    public string Texture { get; set; }
+    //texture is read only
+    private string Texture;
+    public string texture { get{ return Texture; }}
     public TextureHandler(Transform transform, string path)
 	{
         //La textura es guardada en el texture handler
@@ -30,7 +32,7 @@ public class TextureHandler
         Angle = 0;
         Offset = new Vector2(0,0);
     }
-    public void UpdateDimensions(Transform transform)
+    public virtual void UpdateDimensions(Transform transform)
     {
         Width = transform.Size.x / imgWidth;
         Height = transform.Size.y / imgHeight;
@@ -45,7 +47,7 @@ public class TextureHandler
         UpdateDimensions(transform);
     }
 
-    public void Draw()
+    public virtual void Draw()
     {
         Engine.Draw(Texture, Pivot.x, Pivot.y, Width, Height, Angle, Offset.x, Offset.y);
     }

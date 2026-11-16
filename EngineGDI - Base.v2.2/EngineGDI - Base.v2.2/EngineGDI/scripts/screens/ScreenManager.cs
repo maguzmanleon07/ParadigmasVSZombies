@@ -27,8 +27,8 @@ public class ScreenManager
         screenLists.Add(new TitleScreen());     //0
         screenLists.Add(new GameScreen());      //1
         screenLists.Add(new OptionScreen());    //2
-        //screenLists.Add(new VictoryScreen());   //3
-        //screenLists.Add(new DefeatScreen());    //4
+        screenLists.Add(new VictoryScreen());   //3
+        screenLists.Add(new DefeatScreen());    //4
         currentScreen = 0;
     }
 
