@@ -9,6 +9,12 @@ namespace EngineGDI
         public GameScreen()
         {
             playTime = 0f;
+            // Los managers son estaticos: sin esto, una partida nueva
+            // arrancaria con las plantas y los zombies de la anterior
+            GameManager.Reset();
+            PlantManager.Reset();
+            ProjectileManager.Reset();
+            ZombieManager.Reset();
         }
 
         public override void Update()
@@ -21,6 +27,7 @@ namespace EngineGDI
 
             GameManager.cursor.Update();
             PlantManager.UpdateAll();
+            ProjectileManager.UpdateAll();
             ZombieManager.UpdateAll();
 
 
@@ -35,14 +42,19 @@ namespace EngineGDI
         {
             textureHandler.UpdateTexture(Program.BG1_IMG, this.Transform);
             DrawMainBG();
+            // Los disparos van antes que las plantas, para que salgan "de adentro" de la planta
+            ProjectileManager.RenderAll();
             PlantManager.RenderAll();
             GameManager.cursor.Render();
             ZombieManager.RenderAll();
         }
 
-        static void EndGame(bool wonGame)
+        // Se puede llamar desde cualquier clase (ZombieManager la usa al ganar o perder)
+        public static void EndGame(bool wonGame)
         {
-            
+            ScreenIndex result = wonGame ? ScreenIndex.Victory : ScreenIndex.Defeat;
+            ScreenManager.Reset(result);
+            ScreenManager.Switch(result);
         }
     }
 }

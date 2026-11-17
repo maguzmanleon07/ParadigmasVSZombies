@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Media;
 using System.Windows.Forms;
 
@@ -17,14 +19,21 @@ namespace EngineGDI
         // Captura de teclado puntual(IsKeyPressed)
         // Estructura lista para escalar(game loop separado, render con doble buffer, etc.)
 
-        private class DrawCommand
+        // struct: agregar un dibujo a la cola no crea basura para el recolector
+        private struct DrawCommand
         {
-            public string TexturePath;
-            public float X, Y, ScaleX, ScaleY;
+            public Image Img;              // la imagen ya resuelta (original o pre-escalada)
+            public float X, Y, Width, Height;
             public float Angle, OffsetX, OffsetY;
         }
 
-        private static Dictionary<string, Image> textures = new Dictionary<string, Image>();
+        // Cache de texturas: cada archivo se lee del disco UNA sola vez
+        private static Dictionary<string, Bitmap> textures = new Dictionary<string, Bitmap>();
+        // Cache de texturas ya escaladas al tamano en que se dibujan (ruta, ancho, alto).
+        // Dibujar una imagen a su tamano real es mucho mas rapido que escalarla en cada frame.
+        private static Dictionary<(string, int, int), Bitmap> scaledTextures = new Dictionary<(string, int, int), Bitmap>();
+        // Tope para que un objeto que cambie de tamano todo el tiempo no llene la memoria
+        private const int MAX_SCALED_TEXTURES = 512;
         private static Dictionary<string, SoundPlayer> sounds = new Dictionary<string, SoundPlayer>();
         private static List<DrawCommand> drawQueue = new List<DrawCommand>();
 
@@ -96,20 +105,93 @@ namespace EngineGDI
 
         public static void Draw(string path, float x, float y, float scaleX = 1f, float scaleY = 1f, float angle = 0f, float offsetX = 0f, float offsetY = 0f)
         {
-            if (!textures.ContainsKey(path))
-                textures[path] = Image.FromFile(path);
+            Bitmap texture = GetTexture(path);
+            float width = texture.Width * scaleX;
+            float height = texture.Height * scaleY;
 
             drawQueue.Add(new DrawCommand
             {
-                TexturePath = path,
+                Img = GetScaled(path, texture, width, height),
                 X = x,
                 Y = y,
-                ScaleX = scaleX,
-                ScaleY = scaleY,
+                Width = width,
+                Height = height,
                 Angle = angle,
                 OffsetX = offsetX,
                 OffsetY = offsetY
             });
+        }
+
+        // Empieza un frame nuevo: descarta los dibujos del anterior.
+        // Se llama una vez por vuelta del game loop, antes de los Render().
+        public static void BeginFrame()
+        {
+            drawQueue.Clear();
+        }
+
+        // La textura desde la cache; si es la primera vez, la lee del disco
+        public static Bitmap GetTexture(string path)
+        {
+            Bitmap texture;
+            if (!textures.TryGetValue(path, out texture))
+            {
+                texture = LoadTexture(path);
+                textures[path] = texture;
+            }
+            return texture;
+        }
+
+        // El tamano original de una textura, sin volver a abrir el archivo
+        public static Size GetTextureSize(string path)
+        {
+            return GetTexture(path).Size;
+        }
+
+        private static Bitmap LoadTexture(string path)
+        {
+            // using: el archivo se suelta apenas se copia (Image.FromFile lo deja bloqueado)
+            using (Image source = Image.FromFile(path))
+            {
+                // 32bppPArgb es el formato que GDI+ dibuja mas rapido
+                Bitmap texture = new Bitmap(source.Width, source.Height, PixelFormat.Format32bppPArgb);
+                using (Graphics g = Graphics.FromImage(texture))
+                {
+                    g.CompositingMode = CompositingMode.SourceCopy;
+                    g.DrawImage(source, new Rectangle(0, 0, source.Width, source.Height));
+                }
+                return texture;
+            }
+        }
+
+        // Devuelve la textura ya escalada a width x height, creandola la primera vez.
+        // Si no se puede (tamano invalido o cache llena) devuelve la original y se escala al dibujar.
+        private static Image GetScaled(string path, Bitmap texture, float width, float height)
+        {
+            int w = (int)Math.Round(width);
+            int h = (int)Math.Round(height);
+            if (w <= 0 || h <= 0) return texture;
+            if (w == texture.Width && h == texture.Height) return texture;
+
+            var key = (path, w, h);
+            Bitmap scaled;
+            if (scaledTextures.TryGetValue(key, out scaled)) return scaled;
+            if (scaledTextures.Count >= MAX_SCALED_TEXTURES) return texture;
+
+            scaled = new Bitmap(w, h, PixelFormat.Format32bppPArgb);
+            using (Graphics g = Graphics.FromImage(scaled))
+            {
+                // Como se escala una sola vez, se puede usar la mejor calidad
+                g.CompositingMode = CompositingMode.SourceCopy;
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                using (ImageAttributes noBorders = new ImageAttributes())
+                {
+                    noBorders.SetWrapMode(WrapMode.TileFlipXY);   // evita un borde transparente
+                    g.DrawImage(texture, new Rectangle(0, 0, w, h), 0, 0, texture.Width, texture.Height, GraphicsUnit.Pixel, noBorders);
+                }
+            }
+            scaledTextures[key] = scaled;
+            return scaled;
         }
 
         public static void Clear(Color color)
@@ -165,38 +247,46 @@ namespace EngineGDI
             protected override void OnPaint(PaintEventArgs e)
             {
                 base.OnPaint(e);
-                e.Graphics.Clear(ClearColor);
+                Graphics g = e.Graphics;
+                g.CompositingQuality = CompositingQuality.HighSpeed;
+                g.Clear(ClearColor);
 
                 foreach (var cmd in drawQueue)
                 {
-                    if (textures.ContainsKey(cmd.TexturePath))
+                    if (cmd.Angle == 0f)
                     {
-                        var img = textures[cmd.TexturePath];
-                        float width = img.Width * cmd.ScaleX;
-                        float height = img.Height * cmd.ScaleY;
-    
-                        e.Graphics.TranslateTransform(cmd.X, cmd.Y);
-                        e.Graphics.RotateTransform(cmd.Angle);
-                        e.Graphics.DrawImage(
-                            img,
-                            -cmd.OffsetX * width,
-                            -cmd.OffsetY * height,
-                            width,
-                            height
-                        );
-                        e.Graphics.ResetTransform();
+                        // Caso comun, sin rotacion: se dibuja directo, sin transformaciones
+                        float dx = cmd.X - cmd.OffsetX * cmd.Width;
+                        float dy = cmd.Y - cmd.OffsetY * cmd.Height;
+                        if (cmd.Img.Width == (int)Math.Round(cmd.Width) && cmd.Img.Height == (int)Math.Round(cmd.Height))
+                        {
+                            // Ya esta pre-escalada: copia 1 a 1, lo mas rapido que tiene GDI+
+                            g.DrawImage(cmd.Img, (int)Math.Round(dx), (int)Math.Round(dy), cmd.Img.Width, cmd.Img.Height);
+                        }
+                        else
+                        {
+                            g.DrawImage(cmd.Img, dx, dy, cmd.Width, cmd.Height);
+                        }
+                    }
+                    else
+                    {
+                        g.TranslateTransform(cmd.X, cmd.Y);
+                        g.RotateTransform(cmd.Angle);
+                        g.DrawImage(cmd.Img, -cmd.OffsetX * cmd.Width, -cmd.OffsetY * cmd.Height, cmd.Width, cmd.Height);
+                        g.ResetTransform();
                     }
                 }
 
                 float debugY = 10;
                 foreach (var msg in debugMessages)
                 {
-                    e.Graphics.DrawString(msg, debugFont, debugBrush, 10, debugY);
+                    g.DrawString(msg, debugFont, debugBrush, 10, debugY);
                     debugY += debugFont.Height + 2;
                 }
 
-                drawQueue.Clear();
-
+                // La cola NO se vacia aca: la vacia BeginFrame() al empezar el proximo frame.
+                // Asi, si Windows pide repintar (por ejemplo al mover la ventana) se vuelve a
+                // dibujar el ultimo frame, y si la ventana esta minimizada la cola no crece sin fin.
             }
         }
     }

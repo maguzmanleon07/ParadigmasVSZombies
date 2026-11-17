@@ -56,7 +56,7 @@ public class AnimationHandler : TextureHandler
         //the stored transform needs to be kept up to date with the rest of the sprite
         //so we append the normal update dimension function to update its transform
         base.UpdateDimensions(transform);
-        transform = this.transform;
+        this.transform = transform;
     }
     public override void Draw()
     {

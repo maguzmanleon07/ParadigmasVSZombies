@@ -20,5 +20,11 @@ namespace EngineGDI
 		{
 			cursor = new Cursor();
 		}
+
+		//Un cursor nuevo, de vuelta en la casilla inicial
+		public static void Reset()
+		{
+			cursor = new Cursor();
+		}
 	}
 }

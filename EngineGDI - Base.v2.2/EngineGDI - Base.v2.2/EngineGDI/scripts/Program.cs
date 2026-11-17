@@ -68,6 +68,7 @@ namespace EngineGDI
                 ScreenManager.Instance.ActiveScreen.Update();
 
                 //RENDER
+                Engine.BeginFrame();
                 if (showDebug)
                 {
                     Engine.ClearDebug();

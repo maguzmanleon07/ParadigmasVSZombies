@@ -7,17 +7,23 @@ namespace EngineGDI
     {
         private static readonly ZombieManager instance = new ZombieManager();
 
-        public static List<Zombie> EnemyList = new List<Zombie>();
+        //const in a random file??/??
+        private const int MAX_ZOMBIES = 10;
+        private const float SPAWN_TIME = 5f;
+        //put these in a config later
+
+        // Los zombies salen de un pool: los que mueren se reciclan para la proxima aparicion.
+        // Se crean MAX_ZOMBIES de entrada, asi que en la partida no se construye ninguno.
+        private static ObjectPool<Zombie> pool = new ObjectPool<Zombie>(new Factory<Zombie>(), MAX_ZOMBIES);
+
+        // Los zombies que estan en juego (solo lectura)
+        public static IReadOnlyList<Zombie> EnemyList { get { return pool.Active; } }
+
         private static TiledPos tileAlign = new TiledPos(0, 3);
         private static int spawnDirection = 1;
 
         private static float spawnTimer = 0f;
         private static int zombiesCreated = 0;
-
-        //const in a random file??/??
-        private const int MAX_ZOMBIES = 10;
-        private const float SPAWN_TIME = 5f;
-        //put these in a config later
 
         public static ZombieManager Instance
         {
@@ -26,19 +32,10 @@ namespace EngineGDI
                 return instance;
             }
         }
-        
-        public static void AddEnemy(Zombie enemy)
-        {
-            if (enemy != null)
-            {
-                EnemyList.Add(enemy);
-                zombiesCreated++;
-            }
-        }
 
         public static Zombie CollidingWithAny(Transform otherCollider)
         {
-            foreach (Zombie enemy in EnemyList)
+            foreach (Zombie enemy in pool.Active)
             {
                 if (Collision.IsColliding(otherCollider, enemy.Transform))
                     return enemy;
@@ -50,7 +47,7 @@ namespace EngineGDI
         public static void UpdateAll()
         {
             spawnTimer += Program.deltaTime;
-       
+
             if (spawnTimer >= SPAWN_TIME && zombiesCreated < MAX_ZOMBIES)
             {
                 SpawnZombie();
@@ -58,48 +55,58 @@ namespace EngineGDI
                 spawnTimer = 0f;
             }
 
-            for (int i = EnemyList.Count - 1; i >= 0; i--)
+            for (int i = pool.Active.Count - 1; i >= 0; i--)
             {
-                Zombie enemy = EnemyList[i];
+                Zombie enemy = pool.Active[i];
 
                 enemy.Update();
 
                 if (enemy.Transform.Position.x <= 0)
                 {
-                    //trigger loose
+                    // Un zombie llego al borde izquierdo: derrota
+                    GameScreen.EndGame(false);
                     return;
                 }
 
                 if (enemy.IsDead)
                 {
-                    EnemyList.RemoveAt(i);
+                    // Vuelve al pool en vez de perderse
+                    pool.Release(enemy);
                 }
             }
 
-            if (zombiesCreated >= MAX_ZOMBIES && EnemyList.Count == 0)
+            if (zombiesCreated >= MAX_ZOMBIES && pool.ActiveCount == 0)
             {
-                //trigger win
+                // Ya salieron todos los zombies y no queda ninguno: victoria
+                GameScreen.EndGame(true);
             }
+        }
+
+        // Vuelve todo al estado de una partida nueva
+        public static void Reset()
+        {
+            pool.ReleaseAll();
+            tileAlign = new TiledPos(0, 3);
+            spawnDirection = 1;
+            spawnTimer = 0f;
+            zombiesCreated = 0;
         }
 
         private static void SpawnZombie()
         {
-            
-            float spawnX = 1024 + 50;
+
+            float spawnX = Program.SCREEN_WIDTH + 50;
             float spawnY = tileAlign.TiledTransform().y;
             if (!tileAlign.MoveTile(0, spawnDirection)) spawnDirection = spawnDirection * -1;
 
-
-            Zombie zombie = new Zombie(
-                new Vector2(spawnX, spawnY)
-            );
-
-            AddEnemy(zombie);
+            Zombie zombie = pool.Get();
+            zombie.Spawn(new Vector2(spawnX, spawnY));
+            zombiesCreated++;
         }
 
         public static void RenderAll()
         {
-            foreach (Zombie enemy in EnemyList)
+            foreach (Zombie enemy in pool.Active)
                 enemy.Render();
         }
     }

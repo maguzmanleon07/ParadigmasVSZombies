@@ -56,12 +56,16 @@
     <Compile Include="scripts\gameplay\PlantManager.cs" />
     <Compile Include="scripts\gameplay\PlantObject.cs" />
     <Compile Include="scripts\gameplay\Projectile.cs" />
+    <Compile Include="scripts\gameplay\ProjectileManager.cs" />
     <Compile Include="scripts\gameplay\TiledPos.cs" />
     <Compile Include="scripts\gameplay\Transform.cs" />
     <Compile Include="scripts\gameplay\Vector2.cs" />
     <Compile Include="scripts\gameplay\Zombie.cs" />
     <Compile Include="scripts\gameplay\ZombieManager.cs" />
     <Compile Include="scripts\InputManager.cs" />
+    <Compile Include="scripts\pooling\Factory.cs" />
+    <Compile Include="scripts\pooling\IPoolable.cs" />
+    <Compile Include="scripts\pooling\ObjectPool.cs" />
     <Compile Include="scripts\screens\DefeatScreen.cs" />
     <Compile Include="scripts\screens\GameScreen.cs" />
     <Compile Include="scripts\screens\OptionScreen.cs" />

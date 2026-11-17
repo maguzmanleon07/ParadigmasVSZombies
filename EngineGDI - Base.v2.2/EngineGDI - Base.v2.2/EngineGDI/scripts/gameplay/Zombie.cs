@@ -5,9 +5,10 @@ using System.IO;
 
 namespace EngineGDI
 {
-    public class Zombie : GameObject
+    public class Zombie : GameObject, IPoolable
     {
-        private string name;
+        private const float START_HP = 100;
+        private const float START_SPEED = 15f;
 
         private float hp;
         private float speed;
@@ -30,22 +31,41 @@ namespace EngineGDI
             }
         }
 
+        // Constructor sin parametros para que lo pueda crear Factory<Zombie>
         public Zombie()
         {
             Transform = new Transform();
             Transform.Size = Program.ZOMBIE_SIZE;
-            speed = 15f;
+            speed = START_SPEED;
 
-            hp = 100;
+            hp = START_HP;
             textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
         }
         public Zombie(Vector2 transformPosition)
         {
             Transform = new Transform(transformPosition.x, transformPosition.y);
             Transform.Size = Program.ZOMBIE_SIZE;
-            speed = 15f;
-            hp = 100;
+            speed = START_SPEED;
+            hp = START_HP;
             textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
+        }
+
+        // Lo ubica en position: se usa despues de sacarlo del pool
+        public void Spawn(Vector2 position)
+        {
+            Transform.Position = position;
+            textureHandler.UpdateDimensions(Transform);
+        }
+
+        // Un zombie reciclado vuelve con la vida y la velocidad de uno nuevo
+        public void OnGet()
+        {
+            hp = START_HP;
+            speed = START_SPEED;
+        }
+
+        public void OnRelease()
+        {
         }
 
         public override void Update()

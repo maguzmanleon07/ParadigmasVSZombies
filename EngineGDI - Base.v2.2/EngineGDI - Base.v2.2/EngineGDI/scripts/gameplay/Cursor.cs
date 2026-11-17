@@ -92,7 +92,9 @@ namespace EngineGDI
                 }
             }
 
-            if (Engine.IsKeyDown(Keys.Space))
+            // InputManager.enter es una pulsacion por accion: asi el Espacio que
+            // elige "Jugar" en un menu no planta tambien en la casilla inicial
+            if (InputManager.enter)
             {
                 if (PlantManager.CheckTile(TiledPos))
                 {

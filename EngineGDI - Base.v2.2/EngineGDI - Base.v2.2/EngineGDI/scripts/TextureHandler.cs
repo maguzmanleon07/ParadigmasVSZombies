@@ -19,8 +19,7 @@ public class TextureHandler
 	{
         //La textura es guardada en el texture handler
         Texture = path;
-        imgWidth = Image.FromFile(Texture).Width;
-        imgHeight = Image.FromFile(Texture).Height;
+        LoadSize();
         //transform contiene el numero de pixeles que queremos que la imagen ocupe
         //este codigo calcula la escala que vamos a meter en Draw() para que se exactamente ese tamaño
         Width = transform.Size.x / imgWidth;
@@ -41,10 +40,22 @@ public class TextureHandler
     }
     public void UpdateTexture(string path, Transform transform)
     {
-        Texture = path;
-        imgWidth = Image.FromFile(Texture).Width;
-        imgHeight = Image.FromFile(Texture).Height;
+        //Si es la misma textura no hace falta volver a buscar su tamano
+        if (path != Texture)
+        {
+            Texture = path;
+            LoadSize();
+        }
         UpdateDimensions(transform);
+    }
+
+    //El tamano sale de la cache del Enginepara : el archivo se lee una sola vez en todo el juego
+    //antes se abria dos veces con Image.FromFile en cada llamada y nunca se liberaba
+    private void LoadSize()
+    {
+        Size size = Engine.GetTextureSize(Texture);
+        imgWidth = size.Width;
+        imgHeight = size.Height;
     }
 
     public virtual void Draw()

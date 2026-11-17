@@ -38,6 +38,12 @@ namespace EngineGDI
                 PlantMatrix[plant.TiledPos.r, plant.TiledPos.c] = plant;
             }
         }
+        //Saca todas las plantas, para una partida nueva
+        public static void Reset()
+        {
+            System.Array.Clear(PlantMatrix, 0, PlantMatrix.Length);
+        }
+
         public static void UpdateAll()
         {
             foreach (PlantObject plant in PlantMatrix)

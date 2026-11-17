@@ -3,13 +3,13 @@ using System.Windows.Forms;
 
 namespace EngineGDI
 {
-    public class Projectile : GameObject
+    public class Projectile : GameObject, IPoolable
     {
-        private string name;
         private float ShotDamage;
         public Vector2 Velocity;
         private float speed;
-        public bool enabled;
+        // true cuando ya pego o salio de la pantalla: ProjectileManager lo devuelve al pool
+        public bool IsFinished { get; private set; }
         public float Speed
         {
             get
@@ -22,44 +22,61 @@ namespace EngineGDI
             }
         }
 
-        public Projectile(Vector2 position, float shotDamage)
+        // Constructor sin parametros para que lo pueda crear Factory<Projectile>
+        public Projectile()
         {
             Transform = new Transform();
             Velocity = new Vector2(0, 0);
-            Transform.Position = position;
             Transform.Size = Program.PROJCTL_SIZE;
-            ShotDamage = shotDamage;
             speed = 300;
-            enabled = true;
             textureHandler = new TextureHandler(this.Transform, Program.PROJCTL_IMG);
         }
+
+        // Lo pone en juego: sale desde position y hace shotDamage de dano
+        public void Launch(Vector2 position, float shotDamage)
+        {
+            Transform.Position = position;
+            ShotDamage = shotDamage;
+            textureHandler.UpdateDimensions(Transform);
+        }
+
+        public void OnGet()
+        {
+            IsFinished = false;
+            Velocity = new Vector2(0, 0);
+        }
+
+        public void OnRelease()
+        {
+            IsFinished = true;
+        }
+
         public override void Update()
         {
-            if (enabled)
+            if (IsFinished) return;
+
+            Zombie zombie = ZombieManager.CollidingWithAny(Transform);
+            if (zombie == null)
             {
-                Zombie zombie = ZombieManager.CollidingWithAny(Transform);
-                if (zombie == null)
-                {
-                    Velocity = new Vector2(Speed * 1, 0);
+                Velocity = new Vector2(Speed * 1, 0);
 
-                    Transform.Position.x += Velocity.x * Program.deltaTime;
-                    if (Transform.Position.x > Program.SCREEN_WIDTH)
-                    {
-                        enabled = false;
-                    }
-
-                    textureHandler.UpdateDimensions(Transform);
-                }
-                else
+                Transform.Position.x += Velocity.x * Program.deltaTime;
+                if (Transform.Position.x > Program.SCREEN_WIDTH)
                 {
-                    zombie.ZombieTakeDamage(ShotDamage);
-                    enabled = false;
+                    IsFinished = true;
                 }
+
+                textureHandler.UpdateDimensions(Transform);
+            }
+            else
+            {
+                zombie.ZombieTakeDamage(ShotDamage);
+                IsFinished = true;
             }
         }
         public override void Render()
         {
-            if (enabled)
+            if (!IsFinished)
                 textureHandler.Draw();
         }
     }
