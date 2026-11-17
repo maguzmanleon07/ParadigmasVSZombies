@@ -51,7 +51,7 @@ namespace EngineGDI
             IsFinished = true;
         }
 
-        public override void Update()
+        protected override void UpdateLogic()
         {
             if (IsFinished) return;
 
@@ -76,7 +76,7 @@ namespace EngineGDI
                 IsFinished = true;
             }
         }
-        public override void Render()
+        protected override void RenderObject()
         {
             if (!IsFinished)
                 textureHandler.Draw();

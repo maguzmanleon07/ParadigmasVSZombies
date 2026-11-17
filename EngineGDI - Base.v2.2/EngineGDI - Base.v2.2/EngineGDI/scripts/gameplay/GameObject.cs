@@ -7,12 +7,23 @@ namespace EngineGDI
     {
         public Transform Transform { get; set; }
         public TextureHandler textureHandler { get; set; }
+
         public GameObject()
         {
-
         }
-        public abstract void Update();
-        public abstract void Render();
+
+        public void Update()
+        {
+            UpdateLogic();
+        }
+
+        public void Render()
+        {
+            RenderObject();
+        }
+
+        protected abstract void UpdateLogic();
+        protected abstract void RenderObject();
     }
 }
 

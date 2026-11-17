@@ -1,39 +1,53 @@
 ﻿using EngineGDI;
 using System;
-using System.Data.Common;
 
 namespace EngineGDI
 {
     public class PlantObject : GameObject
     {
-        //hold for next class
         private float ShotCooldown = 3.14f;
-        private float ShotDamage = 25f;
+        public float ShotDamage = 25f;
         private float shotTimer;
-        //Native to all plants
+
+        // Comando encargado de disparar
+        private ICommand shootCommand;
+
         public TiledPos TiledPos { get; set; }
+
         public PlantObject(int column, int row)
         {
             TiledPos = new TiledPos(column, row);
+
             Transform = new Transform();
             Transform.Position = TiledPos.TiledTransform();
             Transform.Size = Program.PLANT_SIZE;
+
             shotTimer = ShotCooldown;
-            textureHandler = new TextureHandler(this.Transform, Program.PLANT_IMG);
+
+            textureHandler = new TextureHandler(
+                this.Transform,
+                Program.PLANT_IMG
+            );
+
+            // Creamos el comando asociado a esta planta
+            shootCommand = new ShootCommand(this);
         }
-        public override void Update()
+
+        protected override void UpdateLogic()
         {
             shotTimer -= Program.deltaTime;
-            if (shotTimer < 0) shotTimer = 0;
+
+            if (shotTimer < 0)
+                shotTimer = 0;
 
             if (shotTimer == 0)
             {
-                // El disparo sale del pool: la planta ya no guarda el suyo
-                ProjectileManager.Fire(Transform.Position, ShotDamage);
+                shootCommand.Execute();
                 shotTimer = ShotCooldown;
             }
         }
-        public override void Render()
+
+        protected override void RenderObject()
         {
             textureHandler.Draw();
         }

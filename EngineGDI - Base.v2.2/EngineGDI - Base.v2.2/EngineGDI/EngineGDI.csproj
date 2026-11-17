@@ -46,7 +46,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="scripts\gameplay\ICommand.cs" />
     <Compile Include="scripts\gameplay\Idamageable.cs" />
+    <Compile Include="scripts\gameplay\ShootCommand.cs" />
     <Compile Include="scripts\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="scripts\Engine.cs" />

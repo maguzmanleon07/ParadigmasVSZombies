@@ -68,7 +68,7 @@ namespace EngineGDI
         {
         }
 
-        public override void Update()
+        protected override void UpdateLogic()
         {
             Vector2 position = Transform.Position;
 
@@ -78,7 +78,8 @@ namespace EngineGDI
 
             textureHandler.UpdateDimensions(Transform);
         }
-        public override void Render()
+
+        protected override void RenderObject()
         {
             textureHandler.Draw();
         }
