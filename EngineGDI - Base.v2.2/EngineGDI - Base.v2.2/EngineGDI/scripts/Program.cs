@@ -39,8 +39,6 @@ namespace EngineGDI
         public static string DEBUG_SFX_B = "Sonido/debugB.mp3";
         public static string DEBUG_SFX_C = "Sonido/debugC.mp3";
 
-        public static ZombieManager zombieManager = new ZombieManager();
-
         [STAThread]
         static void Main()
         {

@@ -15,8 +15,10 @@ namespace EngineGDI
         }
         public Vector2 TiledTransform()
         {
-            float columnWidth = Program.SCREEN_WIDTH / columnMax;
-            float rowHeight = Program.SCREEN_HEIGHT / rowMax;
+            // (float): sin esto, 1024 / 9 se divide como enteros y da 113 en vez de 113,78,
+            // y la grilla queda 7 px mas angosta que la ventana
+            float columnWidth = (float)Program.SCREEN_WIDTH / columnMax;
+            float rowHeight = (float)Program.SCREEN_HEIGHT / rowMax;
             Vector2 newPosition = new Vector2 (
                 columnWidth / 2 + this.c * columnWidth, 
                 rowHeight / 2 + this.r * rowHeight);

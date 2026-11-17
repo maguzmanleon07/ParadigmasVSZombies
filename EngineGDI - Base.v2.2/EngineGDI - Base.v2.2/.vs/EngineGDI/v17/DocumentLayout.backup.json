@@ -1,50 +1,70 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\",
+  "WorkspaceRootPath": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\juani\\onedrive\\documentos\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\gameplay\\zombie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\zombie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{223C0CB6-1849-4199-AFF6-98340E3BAA4C}|EngineGDI.Tests\\EngineGDI.Tests.csproj|c:\\users\\usuario\\documents\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi.tests\\collisiontests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{223C0CB6-1849-4199-AFF6-98340E3BAA4C}|EngineGDI.Tests\\EngineGDI.Tests.csproj|solutionrelative:enginegdi.tests\\collisiontests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\screens\\screenmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\screens\\screenmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{223C0CB6-1849-4199-AFF6-98340E3BAA4C}|EngineGDI.Tests\\EngineGDI.Tests.csproj|c:\\users\\usuario\\documents\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi.tests\\objectpooltests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{223C0CB6-1849-4199-AFF6-98340E3BAA4C}|EngineGDI.Tests\\EngineGDI.Tests.csproj|solutionrelative:enginegdi.tests\\objectpooltests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\juani\\onedrive\\documentos\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\texturehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\texturehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{223C0CB6-1849-4199-AFF6-98340E3BAA4C}|EngineGDI.Tests\\EngineGDI.Tests.csproj|c:\\users\\usuario\\documents\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi.tests\\factorytests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{223C0CB6-1849-4199-AFF6-98340E3BAA4C}|EngineGDI.Tests\\EngineGDI.Tests.csproj|solutionrelative:enginegdi.tests\\factorytests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\animationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\usuario\\documents\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\animationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\animationhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\screens\\titlescreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\gameplay\\zombie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\zombie.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\pooling\\factory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\pooling\\factory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\gameplay\\collision.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\collision.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\gameplay\\idamageable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\idamageable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\screens\\screenmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\screens\\screenmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\texturehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\texturehandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\screens\\titlescreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\screens\\titlescreen.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\juani\\onedrive\\documentos\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\gameplay\\projectilemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\gameplay\\projectilemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\projectilemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\juani\\onedrive\\documentos\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\gameplay\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\gameplay\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\juani\\onedrive\\documentos\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\gameplay\\plantmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\gameplay\\plantmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\plantmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\juani\\onedrive\\documentos\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\gameplay\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\enginegdi\\scripts\\gameplay\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\gamemanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|c:\\users\\juani\\onedrive\\documentos\\github\\paradigmasvszombies\\enginegdi - base.v2.2\\enginegdi - base.v2.2\\enginegdi\\scripts\\gameplay\\collision.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AE1DB8CF-6507-4878-B179-2B2A5FDF7A67}|EngineGDI\\EngineGDI.csproj|solutionrelative:enginegdi\\scripts\\gameplay\\collision.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,156 +74,205 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 10,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\Program.cs",
               "RelativeDocumentMoniker": "EngineGDI\\scripts\\Program.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\Program.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\Program.cs",
               "RelativeToolTip": "EngineGDI\\scripts\\Program.cs",
               "ViewState": "AgIAAEwAAAAAAAAAAAAQwFIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-14T00:39:34.364Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 8,
               "Title": "ScreenManager.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\ScreenManager.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\ScreenManager.cs",
               "RelativeDocumentMoniker": "EngineGDI\\scripts\\screens\\ScreenManager.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\ScreenManager.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\ScreenManager.cs",
               "RelativeToolTip": "EngineGDI\\scripts\\screens\\ScreenManager.cs",
               "ViewState": "AgIAADoAAAAAAAAAAAAuwEMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-20T21:51:49.694Z",
-              "IsPinned": true,
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ObjectPoolTests.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI.Tests\\ObjectPoolTests.cs",
+              "RelativeDocumentMoniker": "EngineGDI.Tests\\ObjectPoolTests.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI.Tests\\ObjectPoolTests.cs",
+              "RelativeToolTip": "EngineGDI.Tests\\ObjectPoolTests.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T23:02:29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FactoryTests.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI.Tests\\FactoryTests.cs",
+              "RelativeDocumentMoniker": "EngineGDI.Tests\\FactoryTests.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI.Tests\\FactoryTests.cs",
+              "RelativeToolTip": "EngineGDI.Tests\\FactoryTests.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T23:02:08.66Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Zombie.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Zombie.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\Zombie.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Zombie.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\Zombie.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA8AAAAAAAAAA==",
+              "Title": "CollisionTests.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI.Tests\\CollisionTests.cs",
+              "RelativeDocumentMoniker": "EngineGDI.Tests\\CollisionTests.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI.Tests\\CollisionTests.cs",
+              "RelativeToolTip": "EngineGDI.Tests\\CollisionTests.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T19:11:49.042Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ProjectileManager.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAA7wDAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T18:25:24.23Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Projectile.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Projectile.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\Projectile.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Projectile.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\Projectile.cs",
-              "ViewState": "AgIAAE8AAAAAAAAAAADwv1MAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T18:25:03.962Z",
+              "WhenOpened": "2026-11-17T23:01:34.193Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "TitleScreen.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\TitleScreen.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\screens\\TitleScreen.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\TitleScreen.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\screens\\TitleScreen.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAYwDsAAAABAAAAAAAAAA==",
+              "Title": "Factory.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\pooling\\Factory.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\pooling\\Factory.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\pooling\\Factory.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\pooling\\Factory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-20T22:39:07.41Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-17T22:02:05.278Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "Zombie.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Zombie.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\Zombie.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Zombie.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\Zombie.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAiwAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T19:11:49.042Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ProjectileManager.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\ProjectileManager.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAA7wDAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T18:25:24.23Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Projectile.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Projectile.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\Projectile.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Projectile.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\Projectile.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAADwv1MAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T18:25:03.962Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "TitleScreen.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\TitleScreen.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\screens\\TitleScreen.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\screens\\TitleScreen.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\screens\\TitleScreen.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwDsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-20T22:39:07.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "AnimationHandler.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\AnimationHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\AnimationHandler.cs",
               "RelativeDocumentMoniker": "EngineGDI\\scripts\\AnimationHandler.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\AnimationHandler.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\AnimationHandler.cs",
               "RelativeToolTip": "EngineGDI\\scripts\\AnimationHandler.cs",
-              "ViewState": "AgIAAEcAAAAAAAAAAAAqwFIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-15T23:44:05.647Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "TextureHandler.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\TextureHandler.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\TextureHandler.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\TextureHandler.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\TextureHandler.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAxwA4AAAAaAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "Collision.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Collision.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\Collision.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Collision.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\Collision.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-15T23:50:33.843Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-17T18:17:00.62Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "PlantManager.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\PlantManager.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\PlantManager.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\PlantManager.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\PlantManager.cs",
-              "ViewState": "AgIAADMAAAAAAAAAAAAowD8AAAABAAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "Idamageable.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Idamageable.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\Idamageable.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Idamageable.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\Idamageable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T18:22:13.16Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-17T21:30:42.112Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "GameManager.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\GameManager.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\GameManager.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\GameManager.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\GameManager.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAABAAAAAAAAAA==",
+              "Title": "TextureHandler.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\TextureHandler.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\TextureHandler.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\TextureHandler.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\TextureHandler.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwA4AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T18:21:09.585Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-15T23:50:33.843Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Collision.cs",
-              "DocumentMoniker": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Collision.cs",
-              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\Collision.cs",
-              "ToolTip": "C:\\Users\\juani\\OneDrive\\Documentos\\GitHub\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\Collision.cs",
-              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\Collision.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBsAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 14,
+              "Title": "PlantManager.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\PlantManager.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\PlantManager.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\PlantManager.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\PlantManager.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAowD8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-17T18:17:00.62Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-17T18:22:13.16Z"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "GameManager.cs",
+              "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\GameManager.cs",
+              "RelativeDocumentMoniker": "EngineGDI\\scripts\\gameplay\\GameManager.cs",
+              "ToolTip": "C:\\Users\\Usuario\\Documents\\GITHUB\\ParadigmasVSZombies\\EngineGDI - Base.v2.2\\EngineGDI - Base.v2.2\\EngineGDI\\scripts\\gameplay\\GameManager.cs",
+              "RelativeToolTip": "EngineGDI\\scripts\\gameplay\\GameManager.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-17T18:21:09.585Z"
             }
           ]
         }
