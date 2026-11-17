@@ -55,12 +55,14 @@ namespace EngineGDI
         {
             if (IsFinished) return;
 
-            Zombie zombie = ZombieManager.CollidingWithAny(Transform);
-            if (zombie == null)
+            IDamageable target = ZombieManager.CollidingWithAny(Transform);
+
+            if (target == null)
             {
                 Velocity = new Vector2(Speed * 1, 0);
 
                 Transform.Position.x += Velocity.x * Program.deltaTime;
+
                 if (Transform.Position.x > Program.SCREEN_WIDTH)
                 {
                     IsFinished = true;
@@ -70,7 +72,7 @@ namespace EngineGDI
             }
             else
             {
-                zombie.ZombieTakeDamage(ShotDamage);
+                target.TakeDamage(ShotDamage);
                 IsFinished = true;
             }
         }

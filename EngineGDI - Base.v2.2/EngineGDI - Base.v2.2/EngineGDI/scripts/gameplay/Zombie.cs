@@ -5,7 +5,7 @@ using System.IO;
 
 namespace EngineGDI
 {
-    public class Zombie : GameObject, IPoolable
+    public class Zombie : GameObject, IPoolable, IDamageable
     {
         private const float START_HP = 100;
         private const float START_SPEED = 15f;
@@ -82,7 +82,7 @@ namespace EngineGDI
         {
             textureHandler.Draw();
         }
-        public void ZombieTakeDamage(float damage)
+        public void TakeDamage(float damage)
         {
             hp -= damage;
         }
