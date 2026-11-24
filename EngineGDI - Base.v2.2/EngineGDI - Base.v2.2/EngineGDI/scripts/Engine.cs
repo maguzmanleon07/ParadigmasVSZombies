@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
+using System.Drawing.Text;
 using System.Media;
 using System.Windows.Forms;
 
@@ -36,6 +37,20 @@ namespace EngineGDI
         private const int MAX_SCALED_TEXTURES = 512;
         private static Dictionary<string, SoundPlayer> sounds = new Dictionary<string, SoundPlayer>();
         private static List<DrawCommand> drawQueue = new List<DrawCommand>();
+
+        // Un pedido de texto (para la UI: contadores, mensajes). Se dibuja encima de las imagenes.
+        private struct TextCommand
+        {
+            public string Text;
+            public float X, Y;
+            public Font Font;
+            public Color Color;
+            public bool Centered;          // true: X es el centro del texto; false: X es su borde izquierdo
+            public Color? Background;      // si tiene valor, se dibuja un recuadro detras del texto
+        }
+        private static List<TextCommand> textQueue = new List<TextCommand>();
+        // Una fuente por tamano: crear una Font en cada frame es lento y gasta memoria de Windows
+        private static Dictionary<float, Font> uiFonts = new Dictionary<float, Font>();
 
         private static GameForm window;
 
@@ -127,6 +142,31 @@ namespace EngineGDI
         public static void BeginFrame()
         {
             drawQueue.Clear();
+            textQueue.Clear();
+        }
+
+        // Escribe texto en pantalla, en negrita y con sombra para que se lea sobre el pasto.
+        // size: tamano en puntos. centered: si es true, x es el centro del texto.
+        // background: color del recuadro de atras (con transparencia, por ejemplo Color.FromArgb(160, 0, 0, 0)), o null para no dibujarlo.
+        public static void DrawText(string text, float x, float y, float size, Color color, bool centered = false, Color? background = null)
+        {
+            Font font;
+            if (!uiFonts.TryGetValue(size, out font))
+            {
+                font = new Font("Segoe UI", size, FontStyle.Bold, GraphicsUnit.Point);
+                uiFonts[size] = font;
+            }
+
+            textQueue.Add(new TextCommand
+            {
+                Text = text,
+                X = x,
+                Y = y,
+                Font = font,
+                Color = color,
+                Centered = centered,
+                Background = background
+            });
         }
 
         // La textura desde la cache; si es la primera vez, la lee del disco
@@ -275,6 +315,25 @@ namespace EngineGDI
                         g.DrawImage(cmd.Img, -cmd.OffsetX * cmd.Width, -cmd.OffsetY * cmd.Height, cmd.Width, cmd.Height);
                         g.ResetTransform();
                     }
+                }
+
+                // La UI va despues de todas las imagenes, asi queda siempre encima
+                g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
+                foreach (var t in textQueue)
+                {
+                    SizeF size = g.MeasureString(t.Text, t.Font);
+                    float left = t.Centered ? t.X - size.Width / 2 : t.X;
+
+                    if (t.Background.HasValue)
+                    {
+                        using (SolidBrush back = new SolidBrush(t.Background.Value))
+                            g.FillRectangle(back, left - 12, t.Y - 4, size.Width + 24, size.Height + 8);
+                    }
+
+                    using (SolidBrush shadow = new SolidBrush(Color.FromArgb(180, 0, 0, 0)))
+                        g.DrawString(t.Text, t.Font, shadow, left + 2, t.Y + 2);
+                    using (SolidBrush brush = new SolidBrush(t.Color))
+                        g.DrawString(t.Text, t.Font, brush, left, t.Y);
                 }
 
                 float debugY = 10;

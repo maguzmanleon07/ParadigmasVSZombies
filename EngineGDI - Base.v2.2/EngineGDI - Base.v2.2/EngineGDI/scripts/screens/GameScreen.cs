@@ -1,5 +1,6 @@
 ﻿using EngineGDI;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 namespace EngineGDI
 { 
@@ -47,6 +48,14 @@ namespace EngineGDI
             PlantManager.RenderAll();
             GameManager.cursor.Render();
             ZombieManager.RenderAll();
+            RenderHud();
+        }
+
+        // La UI de la partida: zombies eliminados sobre el total que hay que eliminar para ganar
+        private void RenderHud()
+        {
+            string kills = "Zombies eliminados: " + ZombieManager.ZombiesKilled + "/" + ZombieManager.TotalZombies;
+            Engine.DrawText(kills, Program.SCREEN_WIDTH / 2, 12, 18, Color.White, true, Color.FromArgb(160, 0, 0, 0));
         }
 
         // Se puede llamar desde cualquier clase (ZombieManager la usa al ganar o perder)

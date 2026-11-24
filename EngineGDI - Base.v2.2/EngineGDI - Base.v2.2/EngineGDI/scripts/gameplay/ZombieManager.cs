@@ -1,4 +1,4 @@
-﻿using System;
+﻿  using System;
 using System.Collections.Generic;
 
 namespace EngineGDI
@@ -24,6 +24,11 @@ namespace EngineGDI
 
         private static float spawnTimer = 0f;
         private static int zombiesCreated = 0;
+        private static int zombiesKilled = 0;
+
+        // Para la UI: cuantos zombies murieron y cuantos hay que matar para ganar
+        public static int ZombiesKilled { get { return zombiesKilled; } }
+        public static int TotalZombies { get { return MAX_ZOMBIES; } }
 
         public static ZombieManager Instance
         {
@@ -70,6 +75,7 @@ namespace EngineGDI
 
                 if (enemy.IsDead)
                 {
+                    zombiesKilled++;
                     // Vuelve al pool en vez de perderse
                     pool.Release(enemy);
                 }
@@ -90,6 +96,7 @@ namespace EngineGDI
             spawnDirection = 1;
             spawnTimer = 0f;
             zombiesCreated = 0;
+            zombiesKilled = 0;
         }
 
         private static void SpawnZombie()
