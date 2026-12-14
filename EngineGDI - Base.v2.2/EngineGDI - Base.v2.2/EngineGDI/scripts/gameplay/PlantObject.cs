@@ -5,31 +5,50 @@ namespace EngineGDI
 {
     public class PlantObject : GameObject
     {
-        private float ShotCooldown = 3.14f;
-        public float ShotDamage = 25f;
+        private float ShotCooldown;
+        public float ShotDamage;
         private float shotTimer;
+
+        public PlantType Type { get; private set; }
 
         // Comando encargado de disparar
         private ICommand shootCommand;
 
         public TiledPos TiledPos { get; set; }
 
-        public PlantObject(int column, int row)
+        public PlantObject(int column, int row,
+     PlantType type = PlantType.Normal)
         {
+            Type = type;
+
             TiledPos = new TiledPos(column, row);
 
             Transform = new Transform();
             Transform.Position = TiledPos.TiledTransform();
             Transform.Size = Program.PLANT_SIZE;
 
+            string plantTexture;
+
+            if (Type == PlantType.Normal)
+            {
+                ShotCooldown = 3f;
+                ShotDamage = 25f;
+                plantTexture = Program.PLANT_IMG;
+            }
+            else
+            {
+                ShotCooldown = 5f;
+                ShotDamage = 50f;
+                plantTexture = Program.PLANT2_IMG;
+            }
+
             shotTimer = ShotCooldown;
 
             textureHandler = new TextureHandler(
                 this.Transform,
-                Program.PLANT_IMG
+                plantTexture
             );
 
-            // Creamos el comando asociado a esta planta
             shootCommand = new ShootCommand(this);
         }
 

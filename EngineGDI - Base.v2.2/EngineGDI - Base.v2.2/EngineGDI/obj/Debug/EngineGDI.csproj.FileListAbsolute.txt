@@ -153,7 +153,6 @@ C:\Users\Usuario\Downloads\files\ParadigmasVSZombies\ParadigmasVSZombies\EngineG
 C:\Users\Usuario\Downloads\files\ParadigmasVSZombies\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.pdb
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\DONOTDELETE.png
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\lawn.png
-C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\test.png
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe.config
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.exe
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\EngineGDI.pdb
@@ -307,3 +306,6 @@ C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_0.png
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_1.png
 C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\UI\victoria_2.png
+C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\Planta2.png
+C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\bin\Debug\Texturas\Planta1.png
+C:\Users\juani\OneDrive\Documentos\GitHub\ParadigmasVSZombies\EngineGDI - Base.v2.2\EngineGDI - Base.v2.2\EngineGDI\obj\Debug\EngineGDI.exe.config

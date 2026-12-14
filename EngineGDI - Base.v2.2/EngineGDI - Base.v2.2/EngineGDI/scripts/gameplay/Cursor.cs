@@ -15,6 +15,10 @@ namespace EngineGDI
         public Vector2 Velocity;
         private float speed;
         private PlantObject newPlant;
+        private PlantType selectedPlant = PlantType.Normal;
+        private Transform previewTransform;
+        private TextureHandler previewTextureHandler;
+        private float previewSize = 35f;
         public float Speed
         {
             get
@@ -41,11 +45,47 @@ namespace EngineGDI
             Transform.Size = Program.CURSOR_SIZE;
             speed = 300;
             textureHandler = new TextureHandler(this.Transform, Program.CURSOR_IMG);
+            previewTransform = new Transform();
+
+            previewTransform.Size = new Vector2(
+                previewSize,
+                previewSize
+            );
+
+            previewTransform.Position = Transform.Position;
+
+            previewTextureHandler = new TextureHandler(
+                previewTransform,
+                Program.PLANT_IMG
+            );
+
+            UpdatePreview();
         }
         public void Update()
         {
             if (!is_active)
                 return;
+            if (InputManager.changePlant)
+            {
+                if (selectedPlant == PlantType.Normal)
+                {
+                    selectedPlant = PlantType.Heavy;
+
+                    previewTextureHandler.UpdateTexture(
+                        Program.PLANT2_IMG,
+                        previewTransform
+                    );
+                }
+                else
+                {
+                    selectedPlant = PlantType.Normal;
+
+                    previewTextureHandler.UpdateTexture(
+                        Program.PLANT_IMG,
+                        previewTransform
+                    );
+                }
+            }
             movementTimer -= Program.deltaTime;
             if (movementTimer < 0) movementTimer = 0;
 
@@ -98,18 +138,39 @@ namespace EngineGDI
             {
                 if (PlantManager.CheckTile(TiledPos))
                 {
-                    newPlant = new PlantObject(TiledPos.c, TiledPos.r);
+                    newPlant = new PlantObject(
+                     TiledPos.c,
+                     TiledPos.r,
+                     selectedPlant
+                     );
                     PlantManager.AddPlant(newPlant);
                 }
             }
 
             textureHandler.UpdateDimensions(Transform);
+            UpdatePreview();
         }
         public void Render()
         {
             if (!is_active)
                 return;
+
             textureHandler.Draw();
+            previewTextureHandler.Draw();
+        }
+
+        private void UpdatePreview()
+        {
+            previewTransform.Position = new Vector2(
+                Transform.Position.x + Transform.Size.x / 2
+                - previewSize / 2,
+
+                Transform.Position.y + Transform.Size.y / 2
+                - previewSize / 2
+            );
+
+            previewTextureHandler.UpdateDimensions(previewTransform);
         }
     }
+
 }

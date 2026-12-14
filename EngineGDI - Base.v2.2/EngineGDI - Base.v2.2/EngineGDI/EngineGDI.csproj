@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="scripts\gameplay\ICommand.cs" />
     <Compile Include="scripts\gameplay\Idamageable.cs" />
+    <Compile Include="scripts\gameplay\PlantType.cs" />
     <Compile Include="scripts\gameplay\ShootCommand.cs" />
     <Compile Include="scripts\Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -177,10 +178,13 @@
     <Content Include="Texturas\lawn.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Texturas\Planta2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Texturas\projectile.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Texturas\test.png">
+    <Content Include="Texturas\Planta1.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Texturas\UI\derrota.png">

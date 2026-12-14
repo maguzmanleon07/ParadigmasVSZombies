@@ -18,6 +18,7 @@ public class InputManager
     private static Keys[] rightKeys = { Keys.D, Keys.Right };
     public static bool enter;
     private static Keys[] enterKeys = { Keys.Space, Keys.Enter };
+    public static bool changePlant;
 
     public static InputManager Instance
     {
@@ -39,6 +40,7 @@ public class InputManager
         down = false;
         right = false;
         enter = false;
+        changePlant = Engine.IsRightClickPressed();
         //Check all keys
         foreach (var key in exitMenuKeys) 
             if (Engine.IsKeyPressed(key))

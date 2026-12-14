@@ -19,8 +19,7 @@ namespace EngineGDI
         // Los zombies que estan en juego (solo lectura)
         public static IReadOnlyList<Zombie> EnemyList { get { return pool.Active; } }
 
-        private static TiledPos tileAlign = new TiledPos(0, 3);
-        private static int spawnDirection = 1;
+        private static readonly Random random = new Random();
 
         private static float spawnTimer = 0f;
         private static int zombiesCreated = 0;
@@ -92,8 +91,6 @@ namespace EngineGDI
         public static void Reset()
         {
             pool.ReleaseAll();
-            tileAlign = new TiledPos(0, 3);
-            spawnDirection = 1;
             spawnTimer = 0f;
             zombiesCreated = 0;
             zombiesKilled = 0;
@@ -101,13 +98,16 @@ namespace EngineGDI
 
         private static void SpawnZombie()
         {
+            int randomRow = random.Next(0, 5);
+
+            TiledPos spawnTile = new TiledPos(8, randomRow);
 
             float spawnX = Program.SCREEN_WIDTH + 50;
-            float spawnY = tileAlign.TiledTransform().y;
-            if (!tileAlign.MoveTile(0, spawnDirection)) spawnDirection = spawnDirection * -1;
+            float spawnY = spawnTile.TiledTransform().y;
 
             Zombie zombie = pool.Get();
             zombie.Spawn(new Vector2(spawnX, spawnY));
+
             zombiesCreated++;
         }
 

@@ -59,6 +59,7 @@ namespace EngineGDI
 
         private static HashSet<Keys> pressedKeys = new HashSet<Keys>();
         private static HashSet<Keys> handledKeys = new HashSet<Keys>();
+        private static bool rightClickPressed = false;
 
         private static List<string> debugMessages = new List<string>();
         private static Font debugFont = new Font("Consolas", 10);
@@ -95,6 +96,14 @@ namespace EngineGDI
             {
                 pressedKeys.Remove(e.KeyCode);
                 handledKeys.Remove(e.KeyCode);
+            };
+
+            window.MouseDown += (s, e) =>
+            {
+                if (e.Button == MouseButtons.Right)
+                {
+                    rightClickPressed = true;
+                }
             };
 
             window.Show();
@@ -348,6 +357,18 @@ namespace EngineGDI
                 // dibujar el ultimo frame, y si la ventana esta minimizada la cola no crece sin fin.
             }
         }
+
+        public static bool IsRightClickPressed()
+        {
+            if (rightClickPressed)
+            {
+                rightClickPressed = false;
+                return true;
+            }
+
+            return false;
+        }
     }
+
 
 }
