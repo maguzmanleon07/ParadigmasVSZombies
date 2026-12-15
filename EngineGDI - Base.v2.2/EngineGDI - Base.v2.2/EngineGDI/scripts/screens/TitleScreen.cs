@@ -11,8 +11,8 @@ namespace EngineGDI
         public TitleScreen()
         {
             selectedMenuIndex = 0;
-            testExplosion = new AnimationHandler(new Transform(500, 500,500,500),"Texturas/Animations/explosion");
-            testExplosion.Load("explode", 17, 8f, true);
+            testExplosion = new AnimationHandler(new Transform(500, 500,500,250),"Texturas/Animations/Goop");
+            testExplosion.Load("shoot", 35, 8f, true);
             testExplosion.Play();
         }
 

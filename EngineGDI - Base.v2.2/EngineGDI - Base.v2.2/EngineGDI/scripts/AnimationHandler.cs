@@ -13,7 +13,7 @@ public class AnimationHandler : TextureHandler
     private Transform transform;
     //controls the animation playback
     private bool animationLooping;
-    private bool animationActive;
+    public bool animationActive;
     private float animationDelay;
     //controls the sprites being used
     private float delayTimer;

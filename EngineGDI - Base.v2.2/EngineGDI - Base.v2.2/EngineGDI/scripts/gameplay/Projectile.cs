@@ -9,6 +9,8 @@ namespace EngineGDI
         public Vector2 Velocity;
         private float speed;
         // true cuando ya pego o salio de la pantalla: ProjectileManager lo devuelve al pool
+        private bool exploding;
+        private AnimationHandler explosion;
         public bool IsFinished { get; private set; }
         public float Speed
         {
@@ -30,20 +32,28 @@ namespace EngineGDI
             Transform.Size = Program.PROJCTL_SIZE;
             speed = 300;
             textureHandler = new TextureHandler(this.Transform, Program.PROJCTL_IMG);
+            explosion = new AnimationHandler(this.Transform,"Texturas/Animations/explosion");
         }
 
         // Lo pone en juego: sale desde position y hace shotDamage de dano
         public void Launch(Vector2 position, float shotDamage)
         {
+            if (shotDamage == 50) textureHandler.UpdateTexture(Program.PROJCTL_IMG_ALT, Transform);
+            else textureHandler.UpdateTexture(Program.PROJCTL_IMG, Transform);
             Transform.Position = position;
             ShotDamage = shotDamage;
             textureHandler.UpdateDimensions(Transform);
+            explosion.UpdateDimensions(Transform);
         }
 
         public void OnGet()
         {
             IsFinished = false;
+            exploding = false;
+            Transform = new Transform();
             Velocity = new Vector2(0, 0);
+            Transform.Size = Program.PROJCTL_SIZE;
+            explosion.Load("explode", 17, 4f, false);
         }
 
         public void OnRelease()
@@ -53,7 +63,7 @@ namespace EngineGDI
 
         protected override void UpdateLogic()
         {
-            if (IsFinished) return;
+            if (IsFinished || exploding) return;
 
             IDamageable target = ZombieManager.CollidingWithAny(Transform);
 
@@ -69,17 +79,30 @@ namespace EngineGDI
                 }
 
                 textureHandler.UpdateDimensions(Transform);
+                explosion.UpdateDimensions(Transform);
             }
             else
             {
                 target.TakeDamage(ShotDamage);
-                IsFinished = true;
+
+                Transform explosionTransform = Transform;
+                explosionTransform.Position.x += 20;
+                if (ShotDamage == 50) explosionTransform.Size = new Vector2(Transform.Size.x * 2, Transform.Size.y * 2);
+                explosion.UpdateDimensions(explosionTransform);
+                explosion.Play();
+                exploding = true;
             }
         }
         protected override void RenderObject()
         {
-            if (!IsFinished)
+            if (!exploding && !IsFinished)
                 textureHandler.Draw();
+            else if (!IsFinished)
+            {
+                explosion.Draw();
+                if(!explosion.animationActive) IsFinished = true;
+            }
+
         }
     }
 }

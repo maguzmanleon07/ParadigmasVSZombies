@@ -32,8 +32,9 @@ namespace EngineGDI
         public static string BG1_IMG = "Texturas/lawn.png";
         public static string ZOMBIE_IMG = "Texturas/DONOTDELETE.png";
         public static string PROJCTL_IMG = "Texturas/projectile.png";
-        public static string PLANT_IMG = "Texturas/Planta1.png";
-        public static string PLANT2_IMG = "Texturas/Planta2.png";
+        public static string PROJCTL_IMG_ALT = "Texturas/goop.png";
+        public static string PLANT_IMG = "Texturas/Animations/Normal/base/frame_000.png";
+        public static string PLANT2_IMG = "Texturas/Animations/Goop/base/frame_000.png";
         public static string UI_DIR = "Texturas/UI/";
 
         public static string DEBUG_SFX_A = "Sonido/debugA.mp3";
