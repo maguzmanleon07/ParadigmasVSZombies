@@ -22,7 +22,7 @@ namespace EngineGDI
         public static int SCREEN_WIDTH = 1024;
         public static int SCREEN_HEIGHT = 780;
 
-        public static Vector2 ZOMBIE_SIZE = new Vector2(100, 200);
+        public static Vector2 ZOMBIE_SIZE = new Vector2(100, 170);
         public static Vector2 PLANT_SIZE = new Vector2(100, 100);
         public static Vector2 PROJCTL_SIZE = new Vector2(50, 50);
         public static Vector2 CURSOR_SIZE = new Vector2(100, 100);

@@ -11,9 +11,6 @@ namespace EngineGDI
         public TitleScreen()
         {
             selectedMenuIndex = 0;
-            testExplosion = new AnimationHandler(new Transform(500, 500,500,250),"Texturas/Animations/Goop");
-            testExplosion.Load("shoot", 35, 8f, true);
-            testExplosion.Play();
         }
 
         public override void Update()
@@ -54,7 +51,6 @@ namespace EngineGDI
         {
             textureHandler.UpdateTexture(Program.UI_DIR + "menu_" + selectedMenuIndex + ".png", this.Transform);
             DrawMainBG();
-            testExplosion.Draw();
         }
     }
 }

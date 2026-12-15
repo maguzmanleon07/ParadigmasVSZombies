@@ -31,6 +31,7 @@ namespace EngineGDI
                 return hp <= 0;
             }
         }
+        AnimationHandler animator;
 
         // Constructor sin parametros para que lo pueda crear Factory<Zombie>
         public Zombie()
@@ -40,7 +41,10 @@ namespace EngineGDI
             speed = START_SPEED;
 
             hp = START_HP;
-            textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
+            //textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
+            animator = new AnimationHandler(this.Transform, "Texturas/Animations/zombie");
+            animator.Load("walk", 90, 6f, true);
+            animator.Play();
         }
         public Zombie(Vector2 transformPosition)
         {
@@ -48,14 +52,17 @@ namespace EngineGDI
             Transform.Size = Program.ZOMBIE_SIZE;
             speed = START_SPEED;
             hp = START_HP;
-            textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
+            //textureHandler = new TextureHandler(this.Transform, Program.ZOMBIE_IMG);
+            animator = new AnimationHandler(this.Transform, "Texturas/Animations/zombie");
+            animator.Load("walk", 90, 6f, true);
+            animator.Play();
         }
 
         // Lo ubica en position: se usa despues de sacarlo del pool
         public void Spawn(Vector2 position)
         {
             Transform.Position = position;
-            textureHandler.UpdateDimensions(Transform);
+            animator.UpdateDimensions(Transform);
         }
 
         // Un zombie reciclado vuelve con la vida y la velocidad de uno nuevo
@@ -77,12 +84,12 @@ namespace EngineGDI
 
             Transform.Position = position;
 
-            textureHandler.UpdateDimensions(Transform);
+            animator.UpdateDimensions(Transform);
         }
 
         protected override void RenderObject()
         {
-            textureHandler.Draw();
+            animator.Draw();
         }
         public void TakeDamage(float damage)
         {

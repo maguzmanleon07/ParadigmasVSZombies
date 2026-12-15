@@ -86,7 +86,7 @@ namespace EngineGDI
                 target.TakeDamage(ShotDamage);
 
                 Transform explosionTransform = Transform;
-                explosionTransform.Position.x += 20;
+                explosionTransform.Position.x += 40;
                 if (ShotDamage == 50) explosionTransform.Size = new Vector2(Transform.Size.x * 2, Transform.Size.y * 2);
                 explosion.UpdateDimensions(explosionTransform);
                 explosion.Play();
